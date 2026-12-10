@@ -1,0 +1,1829 @@
+{
+  "schemaVersion": 1,
+  "auditId": "rq3-audit-20261207T102555223Z",
+  "auditedAtUtc": "2026-12-07T10:25:55.224Z",
+  "task": "Final integrity audit",
+  "datasetsSeparate": true,
+  "primaryDataset": {
+    "runId": "run-20261207t094221495-b7a03c",
+    "manifestStatus": "COMPLETE",
+    "profile": "full",
+    "purpose": "confirmatory-proposed",
+    "expectedTrials": 120,
+    "plannedTrials": 120,
+    "observedResultFiles": 120,
+    "trialIdSetMatches": true,
+    "ledgerIntegrity": true,
+    "ledgerErrors": [],
+    "counts": {
+      "O1": 80,
+      "O2": 40
+    },
+    "rq3ControlChecksPassed": 0,
+    "rq3ControlChecksFailed": 0,
+    "rq3ControlChecks": [],
+    "resultsHash": "d812ab5236e3156e842deb3d0f47be88267be9ef0e03e8578ec25632da31ec38",
+    "datasetCsvSha256": "2bd2d0da612c4d83cf1b199daa51019ca5b0b8c8afca17c812504a15929a8756",
+    "datasetValidation": {
+      "schemaVersion": 1,
+      "classification": "VALID",
+      "valid": true,
+      "structuralValidityOnly": true,
+      "researchConclusion": "NOT_ASSESSED_BY_STRUCTURAL_VALIDATION",
+      "trialCount": 120,
+      "eventCount": 2042,
+      "outcomeCounts": {
+        "O1": 80,
+        "O2": 40,
+        "O3": 0,
+        "O4": 0,
+        "O5": 0
+      },
+      "infrastructureFailureCount": 0,
+      "errors": []
+    },
+    "cleanupStatuses": {
+      "verified": 120,
+      "other": 0
+    },
+    "eventLedgerSha256": "86e8ac17c108c1b7c236ab3f8dc169e5a783a0fe04bd5887f4ebffe1d3897955",
+    "manifestHash": "cd07dd2e6732b0e048cb43822c80bf6899f19191a2d691a9137453af4198497e",
+    "matrixHash": "31afd3301f8a10e80203394a484e6f1bd571617dbfb765c8e6a1a33366a7013d",
+    "valid": true
+  },
+  "rq3Dataset": {
+    "runId": "run-20261207t102018459-f556f1",
+    "manifestStatus": "COMPLETE",
+    "profile": "rq3",
+    "purpose": "rq3-mitigation",
+    "expectedTrials": 80,
+    "plannedTrials": 80,
+    "observedResultFiles": 80,
+    "trialIdSetMatches": true,
+    "ledgerIntegrity": true,
+    "ledgerErrors": [],
+    "counts": {
+      "O2": 40,
+      "O1": 40
+    },
+    "rq3ControlChecksPassed": 80,
+    "rq3ControlChecksFailed": 0,
+    "rq3ControlChecks": [
+      {
+        "trialId": "trial-000001",
+        "mitigation": "none",
+        "valid": true,
+        "gateProbeRequired": false,
+        "gateProbe": null,
+        "freshControl": {
+          "status": 200,
+          "reason": "proof_accepted",
+          "redisAck": true,
+          "passed": true
+        },
+        "stateMeasurement": {
+          "recoveredStatePresent": false,
+          "pttlMs": -2,
+          "snapshotPhase": "after_redis_restart_no_restoration"
+        },
+        "reason": null
+      },
+      {
+        "trialId": "trial-000002",
+        "mitigation": "recovery_gate",
+        "valid": true,
+        "gateProbeRequired": true,
+        "gateProbe": {
+          "status": 503,
+          "reason": "recovery_not_ready",
+          "latencyNs": "1328780",
+          "passed": true
+        },
+        "freshControl": {
+          "status": 200,
+          "reason": "proof_accepted",
+          "redisAck": true,
+          "passed": true
+        },
+        "stateMeasurement": {
+          "recoveredStatePresent": true,
+          "pttlMs": 62601,
+          "snapshotPhase": "after_ledger_restoration"
+        },
+        "reason": null
+      },
+      {
+        "trialId": "trial-000003",
+        "mitigation": "recovery_gate",
+        "valid": true,
+        "gateProbeRequired": true,
+        "gateProbe": {
+          "status": 503,
+          "reason": "recovery_not_ready",
+          "latencyNs": "1303191",
+          "passed": true
+        },
+        "freshControl": {
+          "status": 200,
+          "reason": "proof_accepted",
+          "redisAck": true,
+          "passed": true
+        },
+        "stateMeasurement": {
+          "recoveredStatePresent": true,
+          "pttlMs": 64536,
+          "snapshotPhase": "after_ledger_restoration"
+        },
+        "reason": null
+      },
+      {
+        "trialId": "trial-000004",
+        "mitigation": "recovery_gate",
+        "valid": true,
+        "gateProbeRequired": true,
+        "gateProbe": {
+          "status": 503,
+          "reason": "recovery_not_ready",
+          "latencyNs": "658023",
+          "passed": true
+        },
+        "freshControl": {
+          "status": 200,
+          "reason": "proof_accepted",
+          "redisAck": true,
+          "passed": true
+        },
+        "stateMeasurement": {
+          "recoveredStatePresent": true,
+          "pttlMs": 62615,
+          "snapshotPhase": "after_ledger_restoration"
+        },
+        "reason": null
+      },
+      {
+        "trialId": "trial-000005",
+        "mitigation": "recovery_gate",
+        "valid": true,
+        "gateProbeRequired": true,
+        "gateProbe": {
+          "status": 503,
+          "reason": "recovery_not_ready",
+          "latencyNs": "642773",
+          "passed": true
+        },
+        "freshControl": {
+          "status": 200,
+          "reason": "proof_accepted",
+          "redisAck": true,
+          "passed": true
+        },
+        "stateMeasurement": {
+          "recoveredStatePresent": true,
+          "pttlMs": 62648,
+          "snapshotPhase": "after_ledger_restoration"
+        },
+        "reason": null
+      },
+      {
+        "trialId": "trial-000006",
+        "mitigation": "none",
+        "valid": true,
+        "gateProbeRequired": false,
+        "gateProbe": null,
+        "freshControl": {
+          "status": 200,
+          "reason": "proof_accepted",
+          "redisAck": true,
+          "passed": true
+        },
+        "stateMeasurement": {
+          "recoveredStatePresent": false,
+          "pttlMs": -2,
+          "snapshotPhase": "after_redis_restart_no_restoration"
+        },
+        "reason": null
+      },
+      {
+        "trialId": "trial-000007",
+        "mitigation": "recovery_gate",
+        "valid": true,
+        "gateProbeRequired": true,
+        "gateProbe": {
+          "status": 503,
+          "reason": "recovery_not_ready",
+          "latencyNs": "1224118",
+          "passed": true
+        },
+        "freshControl": {
+          "status": 200,
+          "reason": "proof_accepted",
+          "redisAck": true,
+          "passed": true
+        },
+        "stateMeasurement": {
+          "recoveredStatePresent": true,
+          "pttlMs": 64535,
+          "snapshotPhase": "after_ledger_restoration"
+        },
+        "reason": null
+      },
+      {
+        "trialId": "trial-000008",
+        "mitigation": "recovery_gate",
+        "valid": true,
+        "gateProbeRequired": true,
+        "gateProbe": {
+          "status": 503,
+          "reason": "recovery_not_ready",
+          "latencyNs": "653952",
+          "passed": true
+        },
+        "freshControl": {
+          "status": 200,
+          "reason": "proof_accepted",
+          "redisAck": true,
+          "passed": true
+        },
+        "stateMeasurement": {
+          "recoveredStatePresent": true,
+          "pttlMs": 62634,
+          "snapshotPhase": "after_ledger_restoration"
+        },
+        "reason": null
+      },
+      {
+        "trialId": "trial-000009",
+        "mitigation": "none",
+        "valid": true,
+        "gateProbeRequired": false,
+        "gateProbe": null,
+        "freshControl": {
+          "status": 200,
+          "reason": "proof_accepted",
+          "redisAck": true,
+          "passed": true
+        },
+        "stateMeasurement": {
+          "recoveredStatePresent": false,
+          "pttlMs": -2,
+          "snapshotPhase": "after_redis_restart_no_restoration"
+        },
+        "reason": null
+      },
+      {
+        "trialId": "trial-000010",
+        "mitigation": "recovery_gate",
+        "valid": true,
+        "gateProbeRequired": true,
+        "gateProbe": {
+          "status": 503,
+          "reason": "recovery_not_ready",
+          "latencyNs": "595238",
+          "passed": true
+        },
+        "freshControl": {
+          "status": 200,
+          "reason": "proof_accepted",
+          "redisAck": true,
+          "passed": true
+        },
+        "stateMeasurement": {
+          "recoveredStatePresent": true,
+          "pttlMs": 64129,
+          "snapshotPhase": "after_ledger_restoration"
+        },
+        "reason": null
+      },
+      {
+        "trialId": "trial-000011",
+        "mitigation": "none",
+        "valid": true,
+        "gateProbeRequired": false,
+        "gateProbe": null,
+        "freshControl": {
+          "status": 200,
+          "reason": "proof_accepted",
+          "redisAck": true,
+          "passed": true
+        },
+        "stateMeasurement": {
+          "recoveredStatePresent": false,
+          "pttlMs": -2,
+          "snapshotPhase": "after_redis_restart_no_restoration"
+        },
+        "reason": null
+      },
+      {
+        "trialId": "trial-000012",
+        "mitigation": "recovery_gate",
+        "valid": true,
+        "gateProbeRequired": true,
+        "gateProbe": {
+          "status": 503,
+          "reason": "recovery_not_ready",
+          "latencyNs": "688085",
+          "passed": true
+        },
+        "freshControl": {
+          "status": 200,
+          "reason": "proof_accepted",
+          "redisAck": true,
+          "passed": true
+        },
+        "stateMeasurement": {
+          "recoveredStatePresent": true,
+          "pttlMs": 64558,
+          "snapshotPhase": "after_ledger_restoration"
+        },
+        "reason": null
+      },
+      {
+        "trialId": "trial-000013",
+        "mitigation": "none",
+        "valid": true,
+        "gateProbeRequired": false,
+        "gateProbe": null,
+        "freshControl": {
+          "status": 200,
+          "reason": "proof_accepted",
+          "redisAck": true,
+          "passed": true
+        },
+        "stateMeasurement": {
+          "recoveredStatePresent": false,
+          "pttlMs": -2,
+          "snapshotPhase": "after_redis_restart_no_restoration"
+        },
+        "reason": null
+      },
+      {
+        "trialId": "trial-000014",
+        "mitigation": "recovery_gate",
+        "valid": true,
+        "gateProbeRequired": true,
+        "gateProbe": {
+          "status": 503,
+          "reason": "recovery_not_ready",
+          "latencyNs": "567660",
+          "passed": true
+        },
+        "freshControl": {
+          "status": 200,
+          "reason": "proof_accepted",
+          "redisAck": true,
+          "passed": true
+        },
+        "stateMeasurement": {
+          "recoveredStatePresent": true,
+          "pttlMs": 64532,
+          "snapshotPhase": "after_ledger_restoration"
+        },
+        "reason": null
+      },
+      {
+        "trialId": "trial-000015",
+        "mitigation": "none",
+        "valid": true,
+        "gateProbeRequired": false,
+        "gateProbe": null,
+        "freshControl": {
+          "status": 200,
+          "reason": "proof_accepted",
+          "redisAck": true,
+          "passed": true
+        },
+        "stateMeasurement": {
+          "recoveredStatePresent": false,
+          "pttlMs": -2,
+          "snapshotPhase": "after_redis_restart_no_restoration"
+        },
+        "reason": null
+      },
+      {
+        "trialId": "trial-000016",
+        "mitigation": "none",
+        "valid": true,
+        "gateProbeRequired": false,
+        "gateProbe": null,
+        "freshControl": {
+          "status": 200,
+          "reason": "proof_accepted",
+          "redisAck": true,
+          "passed": true
+        },
+        "stateMeasurement": {
+          "recoveredStatePresent": false,
+          "pttlMs": -2,
+          "snapshotPhase": "after_redis_restart_no_restoration"
+        },
+        "reason": null
+      },
+      {
+        "trialId": "trial-000017",
+        "mitigation": "none",
+        "valid": true,
+        "gateProbeRequired": false,
+        "gateProbe": null,
+        "freshControl": {
+          "status": 200,
+          "reason": "proof_accepted",
+          "redisAck": true,
+          "passed": true
+        },
+        "stateMeasurement": {
+          "recoveredStatePresent": false,
+          "pttlMs": -2,
+          "snapshotPhase": "after_redis_restart_no_restoration"
+        },
+        "reason": null
+      },
+      {
+        "trialId": "trial-000018",
+        "mitigation": "none",
+        "valid": true,
+        "gateProbeRequired": false,
+        "gateProbe": null,
+        "freshControl": {
+          "status": 200,
+          "reason": "proof_accepted",
+          "redisAck": true,
+          "passed": true
+        },
+        "stateMeasurement": {
+          "recoveredStatePresent": false,
+          "pttlMs": -2,
+          "snapshotPhase": "after_redis_restart_no_restoration"
+        },
+        "reason": null
+      },
+      {
+        "trialId": "trial-000019",
+        "mitigation": "none",
+        "valid": true,
+        "gateProbeRequired": false,
+        "gateProbe": null,
+        "freshControl": {
+          "status": 200,
+          "reason": "proof_accepted",
+          "redisAck": true,
+          "passed": true
+        },
+        "stateMeasurement": {
+          "recoveredStatePresent": false,
+          "pttlMs": -2,
+          "snapshotPhase": "after_redis_restart_no_restoration"
+        },
+        "reason": null
+      },
+      {
+        "trialId": "trial-000020",
+        "mitigation": "recovery_gate",
+        "valid": true,
+        "gateProbeRequired": true,
+        "gateProbe": {
+          "status": 503,
+          "reason": "recovery_not_ready",
+          "latencyNs": "601264",
+          "passed": true
+        },
+        "freshControl": {
+          "status": 200,
+          "reason": "proof_accepted",
+          "redisAck": true,
+          "passed": true
+        },
+        "stateMeasurement": {
+          "recoveredStatePresent": true,
+          "pttlMs": 64131,
+          "snapshotPhase": "after_ledger_restoration"
+        },
+        "reason": null
+      },
+      {
+        "trialId": "trial-000021",
+        "mitigation": "none",
+        "valid": true,
+        "gateProbeRequired": false,
+        "gateProbe": null,
+        "freshControl": {
+          "status": 200,
+          "reason": "proof_accepted",
+          "redisAck": true,
+          "passed": true
+        },
+        "stateMeasurement": {
+          "recoveredStatePresent": false,
+          "pttlMs": -2,
+          "snapshotPhase": "after_redis_restart_no_restoration"
+        },
+        "reason": null
+      },
+      {
+        "trialId": "trial-000022",
+        "mitigation": "recovery_gate",
+        "valid": true,
+        "gateProbeRequired": true,
+        "gateProbe": {
+          "status": 503,
+          "reason": "recovery_not_ready",
+          "latencyNs": "734610",
+          "passed": true
+        },
+        "freshControl": {
+          "status": 200,
+          "reason": "proof_accepted",
+          "redisAck": true,
+          "passed": true
+        },
+        "stateMeasurement": {
+          "recoveredStatePresent": true,
+          "pttlMs": 54622,
+          "snapshotPhase": "after_ledger_restoration"
+        },
+        "reason": null
+      },
+      {
+        "trialId": "trial-000023",
+        "mitigation": "recovery_gate",
+        "valid": true,
+        "gateProbeRequired": true,
+        "gateProbe": {
+          "status": 503,
+          "reason": "recovery_not_ready",
+          "latencyNs": "547610",
+          "passed": true
+        },
+        "freshControl": {
+          "status": 200,
+          "reason": "proof_accepted",
+          "redisAck": true,
+          "passed": true
+        },
+        "stateMeasurement": {
+          "recoveredStatePresent": true,
+          "pttlMs": 62635,
+          "snapshotPhase": "after_ledger_restoration"
+        },
+        "reason": null
+      },
+      {
+        "trialId": "trial-000024",
+        "mitigation": "none",
+        "valid": true,
+        "gateProbeRequired": false,
+        "gateProbe": null,
+        "freshControl": {
+          "status": 200,
+          "reason": "proof_accepted",
+          "redisAck": true,
+          "passed": true
+        },
+        "stateMeasurement": {
+          "recoveredStatePresent": false,
+          "pttlMs": -2,
+          "snapshotPhase": "after_redis_restart_no_restoration"
+        },
+        "reason": null
+      },
+      {
+        "trialId": "trial-000025",
+        "mitigation": "recovery_gate",
+        "valid": true,
+        "gateProbeRequired": true,
+        "gateProbe": {
+          "status": 503,
+          "reason": "recovery_not_ready",
+          "latencyNs": "927123",
+          "passed": true
+        },
+        "freshControl": {
+          "status": 200,
+          "reason": "proof_accepted",
+          "redisAck": true,
+          "passed": true
+        },
+        "stateMeasurement": {
+          "recoveredStatePresent": true,
+          "pttlMs": 54626,
+          "snapshotPhase": "after_ledger_restoration"
+        },
+        "reason": null
+      },
+      {
+        "trialId": "trial-000026",
+        "mitigation": "recovery_gate",
+        "valid": true,
+        "gateProbeRequired": true,
+        "gateProbe": {
+          "status": 503,
+          "reason": "recovery_not_ready",
+          "latencyNs": "559729",
+          "passed": true
+        },
+        "freshControl": {
+          "status": 200,
+          "reason": "proof_accepted",
+          "redisAck": true,
+          "passed": true
+        },
+        "stateMeasurement": {
+          "recoveredStatePresent": true,
+          "pttlMs": 64140,
+          "snapshotPhase": "after_ledger_restoration"
+        },
+        "reason": null
+      },
+      {
+        "trialId": "trial-000027",
+        "mitigation": "none",
+        "valid": true,
+        "gateProbeRequired": false,
+        "gateProbe": null,
+        "freshControl": {
+          "status": 200,
+          "reason": "proof_accepted",
+          "redisAck": true,
+          "passed": true
+        },
+        "stateMeasurement": {
+          "recoveredStatePresent": false,
+          "pttlMs": -2,
+          "snapshotPhase": "after_redis_restart_no_restoration"
+        },
+        "reason": null
+      },
+      {
+        "trialId": "trial-000028",
+        "mitigation": "recovery_gate",
+        "valid": true,
+        "gateProbeRequired": true,
+        "gateProbe": {
+          "status": 503,
+          "reason": "recovery_not_ready",
+          "latencyNs": "673221",
+          "passed": true
+        },
+        "freshControl": {
+          "status": 200,
+          "reason": "proof_accepted",
+          "redisAck": true,
+          "passed": true
+        },
+        "stateMeasurement": {
+          "recoveredStatePresent": true,
+          "pttlMs": 64145,
+          "snapshotPhase": "after_ledger_restoration"
+        },
+        "reason": null
+      },
+      {
+        "trialId": "trial-000029",
+        "mitigation": "recovery_gate",
+        "valid": true,
+        "gateProbeRequired": true,
+        "gateProbe": {
+          "status": 503,
+          "reason": "recovery_not_ready",
+          "latencyNs": "524238",
+          "passed": true
+        },
+        "freshControl": {
+          "status": 200,
+          "reason": "proof_accepted",
+          "redisAck": true,
+          "passed": true
+        },
+        "stateMeasurement": {
+          "recoveredStatePresent": true,
+          "pttlMs": 64548,
+          "snapshotPhase": "after_ledger_restoration"
+        },
+        "reason": null
+      },
+      {
+        "trialId": "trial-000030",
+        "mitigation": "none",
+        "valid": true,
+        "gateProbeRequired": false,
+        "gateProbe": null,
+        "freshControl": {
+          "status": 200,
+          "reason": "proof_accepted",
+          "redisAck": true,
+          "passed": true
+        },
+        "stateMeasurement": {
+          "recoveredStatePresent": false,
+          "pttlMs": -2,
+          "snapshotPhase": "after_redis_restart_no_restoration"
+        },
+        "reason": null
+      },
+      {
+        "trialId": "trial-000031",
+        "mitigation": "recovery_gate",
+        "valid": true,
+        "gateProbeRequired": true,
+        "gateProbe": {
+          "status": 503,
+          "reason": "recovery_not_ready",
+          "latencyNs": "534944",
+          "passed": true
+        },
+        "freshControl": {
+          "status": 200,
+          "reason": "proof_accepted",
+          "redisAck": true,
+          "passed": true
+        },
+        "stateMeasurement": {
+          "recoveredStatePresent": true,
+          "pttlMs": 62632,
+          "snapshotPhase": "after_ledger_restoration"
+        },
+        "reason": null
+      },
+      {
+        "trialId": "trial-000032",
+        "mitigation": "none",
+        "valid": true,
+        "gateProbeRequired": false,
+        "gateProbe": null,
+        "freshControl": {
+          "status": 200,
+          "reason": "proof_accepted",
+          "redisAck": true,
+          "passed": true
+        },
+        "stateMeasurement": {
+          "recoveredStatePresent": false,
+          "pttlMs": -2,
+          "snapshotPhase": "after_redis_restart_no_restoration"
+        },
+        "reason": null
+      },
+      {
+        "trialId": "trial-000033",
+        "mitigation": "recovery_gate",
+        "valid": true,
+        "gateProbeRequired": true,
+        "gateProbe": {
+          "status": 503,
+          "reason": "recovery_not_ready",
+          "latencyNs": "750936",
+          "passed": true
+        },
+        "freshControl": {
+          "status": 200,
+          "reason": "proof_accepted",
+          "redisAck": true,
+          "passed": true
+        },
+        "stateMeasurement": {
+          "recoveredStatePresent": true,
+          "pttlMs": 54617,
+          "snapshotPhase": "after_ledger_restoration"
+        },
+        "reason": null
+      },
+      {
+        "trialId": "trial-000034",
+        "mitigation": "recovery_gate",
+        "valid": true,
+        "gateProbeRequired": true,
+        "gateProbe": {
+          "status": 503,
+          "reason": "recovery_not_ready",
+          "latencyNs": "813879",
+          "passed": true
+        },
+        "freshControl": {
+          "status": 200,
+          "reason": "proof_accepted",
+          "redisAck": true,
+          "passed": true
+        },
+        "stateMeasurement": {
+          "recoveredStatePresent": true,
+          "pttlMs": 54621,
+          "snapshotPhase": "after_ledger_restoration"
+        },
+        "reason": null
+      },
+      {
+        "trialId": "trial-000035",
+        "mitigation": "none",
+        "valid": true,
+        "gateProbeRequired": false,
+        "gateProbe": null,
+        "freshControl": {
+          "status": 200,
+          "reason": "proof_accepted",
+          "redisAck": true,
+          "passed": true
+        },
+        "stateMeasurement": {
+          "recoveredStatePresent": false,
+          "pttlMs": -2,
+          "snapshotPhase": "after_redis_restart_no_restoration"
+        },
+        "reason": null
+      },
+      {
+        "trialId": "trial-000036",
+        "mitigation": "recovery_gate",
+        "valid": true,
+        "gateProbeRequired": true,
+        "gateProbe": {
+          "status": 503,
+          "reason": "recovery_not_ready",
+          "latencyNs": "569663",
+          "passed": true
+        },
+        "freshControl": {
+          "status": 200,
+          "reason": "proof_accepted",
+          "redisAck": true,
+          "passed": true
+        },
+        "stateMeasurement": {
+          "recoveredStatePresent": true,
+          "pttlMs": 62635,
+          "snapshotPhase": "after_ledger_restoration"
+        },
+        "reason": null
+      },
+      {
+        "trialId": "trial-000037",
+        "mitigation": "recovery_gate",
+        "valid": true,
+        "gateProbeRequired": true,
+        "gateProbe": {
+          "status": 503,
+          "reason": "recovery_not_ready",
+          "latencyNs": "547035",
+          "passed": true
+        },
+        "freshControl": {
+          "status": 200,
+          "reason": "proof_accepted",
+          "redisAck": true,
+          "passed": true
+        },
+        "stateMeasurement": {
+          "recoveredStatePresent": true,
+          "pttlMs": 64151,
+          "snapshotPhase": "after_ledger_restoration"
+        },
+        "reason": null
+      },
+      {
+        "trialId": "trial-000038",
+        "mitigation": "none",
+        "valid": true,
+        "gateProbeRequired": false,
+        "gateProbe": null,
+        "freshControl": {
+          "status": 200,
+          "reason": "proof_accepted",
+          "redisAck": true,
+          "passed": true
+        },
+        "stateMeasurement": {
+          "recoveredStatePresent": false,
+          "pttlMs": -2,
+          "snapshotPhase": "after_redis_restart_no_restoration"
+        },
+        "reason": null
+      },
+      {
+        "trialId": "trial-000039",
+        "mitigation": "none",
+        "valid": true,
+        "gateProbeRequired": false,
+        "gateProbe": null,
+        "freshControl": {
+          "status": 200,
+          "reason": "proof_accepted",
+          "redisAck": true,
+          "passed": true
+        },
+        "stateMeasurement": {
+          "recoveredStatePresent": false,
+          "pttlMs": -2,
+          "snapshotPhase": "after_redis_restart_no_restoration"
+        },
+        "reason": null
+      },
+      {
+        "trialId": "trial-000040",
+        "mitigation": "recovery_gate",
+        "valid": true,
+        "gateProbeRequired": true,
+        "gateProbe": {
+          "status": 503,
+          "reason": "recovery_not_ready",
+          "latencyNs": "818892",
+          "passed": true
+        },
+        "freshControl": {
+          "status": 200,
+          "reason": "proof_accepted",
+          "redisAck": true,
+          "passed": true
+        },
+        "stateMeasurement": {
+          "recoveredStatePresent": true,
+          "pttlMs": 54637,
+          "snapshotPhase": "after_ledger_restoration"
+        },
+        "reason": null
+      },
+      {
+        "trialId": "trial-000041",
+        "mitigation": "none",
+        "valid": true,
+        "gateProbeRequired": false,
+        "gateProbe": null,
+        "freshControl": {
+          "status": 200,
+          "reason": "proof_accepted",
+          "redisAck": true,
+          "passed": true
+        },
+        "stateMeasurement": {
+          "recoveredStatePresent": false,
+          "pttlMs": -2,
+          "snapshotPhase": "after_redis_restart_no_restoration"
+        },
+        "reason": null
+      },
+      {
+        "trialId": "trial-000042",
+        "mitigation": "none",
+        "valid": true,
+        "gateProbeRequired": false,
+        "gateProbe": null,
+        "freshControl": {
+          "status": 200,
+          "reason": "proof_accepted",
+          "redisAck": true,
+          "passed": true
+        },
+        "stateMeasurement": {
+          "recoveredStatePresent": false,
+          "pttlMs": -2,
+          "snapshotPhase": "after_redis_restart_no_restoration"
+        },
+        "reason": null
+      },
+      {
+        "trialId": "trial-000043",
+        "mitigation": "none",
+        "valid": true,
+        "gateProbeRequired": false,
+        "gateProbe": null,
+        "freshControl": {
+          "status": 200,
+          "reason": "proof_accepted",
+          "redisAck": true,
+          "passed": true
+        },
+        "stateMeasurement": {
+          "recoveredStatePresent": false,
+          "pttlMs": -2,
+          "snapshotPhase": "after_redis_restart_no_restoration"
+        },
+        "reason": null
+      },
+      {
+        "trialId": "trial-000044",
+        "mitigation": "recovery_gate",
+        "valid": true,
+        "gateProbeRequired": true,
+        "gateProbe": {
+          "status": 503,
+          "reason": "recovery_not_ready",
+          "latencyNs": "1382920",
+          "passed": true
+        },
+        "freshControl": {
+          "status": 200,
+          "reason": "proof_accepted",
+          "redisAck": true,
+          "passed": true
+        },
+        "stateMeasurement": {
+          "recoveredStatePresent": true,
+          "pttlMs": 54618,
+          "snapshotPhase": "after_ledger_restoration"
+        },
+        "reason": null
+      },
+      {
+        "trialId": "trial-000045",
+        "mitigation": "recovery_gate",
+        "valid": true,
+        "gateProbeRequired": true,
+        "gateProbe": {
+          "status": 503,
+          "reason": "recovery_not_ready",
+          "latencyNs": "578958",
+          "passed": true
+        },
+        "freshControl": {
+          "status": 200,
+          "reason": "proof_accepted",
+          "redisAck": true,
+          "passed": true
+        },
+        "stateMeasurement": {
+          "recoveredStatePresent": true,
+          "pttlMs": 64536,
+          "snapshotPhase": "after_ledger_restoration"
+        },
+        "reason": null
+      },
+      {
+        "trialId": "trial-000046",
+        "mitigation": "recovery_gate",
+        "valid": true,
+        "gateProbeRequired": true,
+        "gateProbe": {
+          "status": 503,
+          "reason": "recovery_not_ready",
+          "latencyNs": "587715",
+          "passed": true
+        },
+        "freshControl": {
+          "status": 200,
+          "reason": "proof_accepted",
+          "redisAck": true,
+          "passed": true
+        },
+        "stateMeasurement": {
+          "recoveredStatePresent": true,
+          "pttlMs": 64541,
+          "snapshotPhase": "after_ledger_restoration"
+        },
+        "reason": null
+      },
+      {
+        "trialId": "trial-000047",
+        "mitigation": "recovery_gate",
+        "valid": true,
+        "gateProbeRequired": true,
+        "gateProbe": {
+          "status": 503,
+          "reason": "recovery_not_ready",
+          "latencyNs": "528999",
+          "passed": true
+        },
+        "freshControl": {
+          "status": 200,
+          "reason": "proof_accepted",
+          "redisAck": true,
+          "passed": true
+        },
+        "stateMeasurement": {
+          "recoveredStatePresent": true,
+          "pttlMs": 64547,
+          "snapshotPhase": "after_ledger_restoration"
+        },
+        "reason": null
+      },
+      {
+        "trialId": "trial-000048",
+        "mitigation": "none",
+        "valid": true,
+        "gateProbeRequired": false,
+        "gateProbe": null,
+        "freshControl": {
+          "status": 200,
+          "reason": "proof_accepted",
+          "redisAck": true,
+          "passed": true
+        },
+        "stateMeasurement": {
+          "recoveredStatePresent": false,
+          "pttlMs": -2,
+          "snapshotPhase": "after_redis_restart_no_restoration"
+        },
+        "reason": null
+      },
+      {
+        "trialId": "trial-000049",
+        "mitigation": "none",
+        "valid": true,
+        "gateProbeRequired": false,
+        "gateProbe": null,
+        "freshControl": {
+          "status": 200,
+          "reason": "proof_accepted",
+          "redisAck": true,
+          "passed": true
+        },
+        "stateMeasurement": {
+          "recoveredStatePresent": false,
+          "pttlMs": -2,
+          "snapshotPhase": "after_redis_restart_no_restoration"
+        },
+        "reason": null
+      },
+      {
+        "trialId": "trial-000050",
+        "mitigation": "none",
+        "valid": true,
+        "gateProbeRequired": false,
+        "gateProbe": null,
+        "freshControl": {
+          "status": 200,
+          "reason": "proof_accepted",
+          "redisAck": true,
+          "passed": true
+        },
+        "stateMeasurement": {
+          "recoveredStatePresent": false,
+          "pttlMs": -2,
+          "snapshotPhase": "after_redis_restart_no_restoration"
+        },
+        "reason": null
+      },
+      {
+        "trialId": "trial-000051",
+        "mitigation": "none",
+        "valid": true,
+        "gateProbeRequired": false,
+        "gateProbe": null,
+        "freshControl": {
+          "status": 200,
+          "reason": "proof_accepted",
+          "redisAck": true,
+          "passed": true
+        },
+        "stateMeasurement": {
+          "recoveredStatePresent": false,
+          "pttlMs": -2,
+          "snapshotPhase": "after_redis_restart_no_restoration"
+        },
+        "reason": null
+      },
+      {
+        "trialId": "trial-000052",
+        "mitigation": "recovery_gate",
+        "valid": true,
+        "gateProbeRequired": true,
+        "gateProbe": {
+          "status": 503,
+          "reason": "recovery_not_ready",
+          "latencyNs": "537351",
+          "passed": true
+        },
+        "freshControl": {
+          "status": 200,
+          "reason": "proof_accepted",
+          "redisAck": true,
+          "passed": true
+        },
+        "stateMeasurement": {
+          "recoveredStatePresent": true,
+          "pttlMs": 64124,
+          "snapshotPhase": "after_ledger_restoration"
+        },
+        "reason": null
+      },
+      {
+        "trialId": "trial-000053",
+        "mitigation": "recovery_gate",
+        "valid": true,
+        "gateProbeRequired": true,
+        "gateProbe": {
+          "status": 503,
+          "reason": "recovery_not_ready",
+          "latencyNs": "537256",
+          "passed": true
+        },
+        "freshControl": {
+          "status": 200,
+          "reason": "proof_accepted",
+          "redisAck": true,
+          "passed": true
+        },
+        "stateMeasurement": {
+          "recoveredStatePresent": true,
+          "pttlMs": 64534,
+          "snapshotPhase": "after_ledger_restoration"
+        },
+        "reason": null
+      },
+      {
+        "trialId": "trial-000054",
+        "mitigation": "none",
+        "valid": true,
+        "gateProbeRequired": false,
+        "gateProbe": null,
+        "freshControl": {
+          "status": 200,
+          "reason": "proof_accepted",
+          "redisAck": true,
+          "passed": true
+        },
+        "stateMeasurement": {
+          "recoveredStatePresent": false,
+          "pttlMs": -2,
+          "snapshotPhase": "after_redis_restart_no_restoration"
+        },
+        "reason": null
+      },
+      {
+        "trialId": "trial-000055",
+        "mitigation": "none",
+        "valid": true,
+        "gateProbeRequired": false,
+        "gateProbe": null,
+        "freshControl": {
+          "status": 200,
+          "reason": "proof_accepted",
+          "redisAck": true,
+          "passed": true
+        },
+        "stateMeasurement": {
+          "recoveredStatePresent": false,
+          "pttlMs": -2,
+          "snapshotPhase": "after_redis_restart_no_restoration"
+        },
+        "reason": null
+      },
+      {
+        "trialId": "trial-000056",
+        "mitigation": "none",
+        "valid": true,
+        "gateProbeRequired": false,
+        "gateProbe": null,
+        "freshControl": {
+          "status": 200,
+          "reason": "proof_accepted",
+          "redisAck": true,
+          "passed": true
+        },
+        "stateMeasurement": {
+          "recoveredStatePresent": false,
+          "pttlMs": -2,
+          "snapshotPhase": "after_redis_restart_no_restoration"
+        },
+        "reason": null
+      },
+      {
+        "trialId": "trial-000057",
+        "mitigation": "none",
+        "valid": true,
+        "gateProbeRequired": false,
+        "gateProbe": null,
+        "freshControl": {
+          "status": 200,
+          "reason": "proof_accepted",
+          "redisAck": true,
+          "passed": true
+        },
+        "stateMeasurement": {
+          "recoveredStatePresent": false,
+          "pttlMs": -2,
+          "snapshotPhase": "after_redis_restart_no_restoration"
+        },
+        "reason": null
+      },
+      {
+        "trialId": "trial-000058",
+        "mitigation": "recovery_gate",
+        "valid": true,
+        "gateProbeRequired": true,
+        "gateProbe": {
+          "status": 503,
+          "reason": "recovery_not_ready",
+          "latencyNs": "723498",
+          "passed": true
+        },
+        "freshControl": {
+          "status": 200,
+          "reason": "proof_accepted",
+          "redisAck": true,
+          "passed": true
+        },
+        "stateMeasurement": {
+          "recoveredStatePresent": true,
+          "pttlMs": 54631,
+          "snapshotPhase": "after_ledger_restoration"
+        },
+        "reason": null
+      },
+      {
+        "trialId": "trial-000059",
+        "mitigation": "none",
+        "valid": true,
+        "gateProbeRequired": false,
+        "gateProbe": null,
+        "freshControl": {
+          "status": 200,
+          "reason": "proof_accepted",
+          "redisAck": true,
+          "passed": true
+        },
+        "stateMeasurement": {
+          "recoveredStatePresent": false,
+          "pttlMs": -2,
+          "snapshotPhase": "after_redis_restart_no_restoration"
+        },
+        "reason": null
+      },
+      {
+        "trialId": "trial-000060",
+        "mitigation": "recovery_gate",
+        "valid": true,
+        "gateProbeRequired": true,
+        "gateProbe": {
+          "status": 503,
+          "reason": "recovery_not_ready",
+          "latencyNs": "533984",
+          "passed": true
+        },
+        "freshControl": {
+          "status": 200,
+          "reason": "proof_accepted",
+          "redisAck": true,
+          "passed": true
+        },
+        "stateMeasurement": {
+          "recoveredStatePresent": true,
+          "pttlMs": 64126,
+          "snapshotPhase": "after_ledger_restoration"
+        },
+        "reason": null
+      },
+      {
+        "trialId": "trial-000061",
+        "mitigation": "none",
+        "valid": true,
+        "gateProbeRequired": false,
+        "gateProbe": null,
+        "freshControl": {
+          "status": 200,
+          "reason": "proof_accepted",
+          "redisAck": true,
+          "passed": true
+        },
+        "stateMeasurement": {
+          "recoveredStatePresent": false,
+          "pttlMs": -2,
+          "snapshotPhase": "after_redis_restart_no_restoration"
+        },
+        "reason": null
+      },
+      {
+        "trialId": "trial-000062",
+        "mitigation": "none",
+        "valid": true,
+        "gateProbeRequired": false,
+        "gateProbe": null,
+        "freshControl": {
+          "status": 200,
+          "reason": "proof_accepted",
+          "redisAck": true,
+          "passed": true
+        },
+        "stateMeasurement": {
+          "recoveredStatePresent": false,
+          "pttlMs": -2,
+          "snapshotPhase": "after_redis_restart_no_restoration"
+        },
+        "reason": null
+      },
+      {
+        "trialId": "trial-000063",
+        "mitigation": "recovery_gate",
+        "valid": true,
+        "gateProbeRequired": true,
+        "gateProbe": {
+          "status": 503,
+          "reason": "recovery_not_ready",
+          "latencyNs": "613192",
+          "passed": true
+        },
+        "freshControl": {
+          "status": 200,
+          "reason": "proof_accepted",
+          "redisAck": true,
+          "passed": true
+        },
+        "stateMeasurement": {
+          "recoveredStatePresent": true,
+          "pttlMs": 62645,
+          "snapshotPhase": "after_ledger_restoration"
+        },
+        "reason": null
+      },
+      {
+        "trialId": "trial-000064",
+        "mitigation": "none",
+        "valid": true,
+        "gateProbeRequired": false,
+        "gateProbe": null,
+        "freshControl": {
+          "status": 200,
+          "reason": "proof_accepted",
+          "redisAck": true,
+          "passed": true
+        },
+        "stateMeasurement": {
+          "recoveredStatePresent": false,
+          "pttlMs": -2,
+          "snapshotPhase": "after_redis_restart_no_restoration"
+        },
+        "reason": null
+      },
+      {
+        "trialId": "trial-000065",
+        "mitigation": "none",
+        "valid": true,
+        "gateProbeRequired": false,
+        "gateProbe": null,
+        "freshControl": {
+          "status": 200,
+          "reason": "proof_accepted",
+          "redisAck": true,
+          "passed": true
+        },
+        "stateMeasurement": {
+          "recoveredStatePresent": false,
+          "pttlMs": -2,
+          "snapshotPhase": "after_redis_restart_no_restoration"
+        },
+        "reason": null
+      },
+      {
+        "trialId": "trial-000066",
+        "mitigation": "recovery_gate",
+        "valid": true,
+        "gateProbeRequired": true,
+        "gateProbe": {
+          "status": 503,
+          "reason": "recovery_not_ready",
+          "latencyNs": "587413",
+          "passed": true
+        },
+        "freshControl": {
+          "status": 200,
+          "reason": "proof_accepted",
+          "redisAck": true,
+          "passed": true
+        },
+        "stateMeasurement": {
+          "recoveredStatePresent": true,
+          "pttlMs": 64116,
+          "snapshotPhase": "after_ledger_restoration"
+        },
+        "reason": null
+      },
+      {
+        "trialId": "trial-000067",
+        "mitigation": "none",
+        "valid": true,
+        "gateProbeRequired": false,
+        "gateProbe": null,
+        "freshControl": {
+          "status": 200,
+          "reason": "proof_accepted",
+          "redisAck": true,
+          "passed": true
+        },
+        "stateMeasurement": {
+          "recoveredStatePresent": false,
+          "pttlMs": -2,
+          "snapshotPhase": "after_redis_restart_no_restoration"
+        },
+        "reason": null
+      },
+      {
+        "trialId": "trial-000068",
+        "mitigation": "recovery_gate",
+        "valid": true,
+        "gateProbeRequired": true,
+        "gateProbe": {
+          "status": 503,
+          "reason": "recovery_not_ready",
+          "latencyNs": "538777",
+          "passed": true
+        },
+        "freshControl": {
+          "status": 200,
+          "reason": "proof_accepted",
+          "redisAck": true,
+          "passed": true
+        },
+        "stateMeasurement": {
+          "recoveredStatePresent": true,
+          "pttlMs": 64098,
+          "snapshotPhase": "after_ledger_restoration"
+        },
+        "reason": null
+      },
+      {
+        "trialId": "trial-000069",
+        "mitigation": "none",
+        "valid": true,
+        "gateProbeRequired": false,
+        "gateProbe": null,
+        "freshControl": {
+          "status": 200,
+          "reason": "proof_accepted",
+          "redisAck": true,
+          "passed": true
+        },
+        "stateMeasurement": {
+          "recoveredStatePresent": false,
+          "pttlMs": -2,
+          "snapshotPhase": "after_redis_restart_no_restoration"
+        },
+        "reason": null
+      },
+      {
+        "trialId": "trial-000070",
+        "mitigation": "recovery_gate",
+        "valid": true,
+        "gateProbeRequired": true,
+        "gateProbe": {
+          "status": 503,
+          "reason": "recovery_not_ready",
+          "latencyNs": "700774",
+          "passed": true
+        },
+        "freshControl": {
+          "status": 200,
+          "reason": "proof_accepted",
+          "redisAck": true,
+          "passed": true
+        },
+        "stateMeasurement": {
+          "recoveredStatePresent": true,
+          "pttlMs": 54609,
+          "snapshotPhase": "after_ledger_restoration"
+        },
+        "reason": null
+      },
+      {
+        "trialId": "trial-000071",
+        "mitigation": "recovery_gate",
+        "valid": true,
+        "gateProbeRequired": true,
+        "gateProbe": {
+          "status": 503,
+          "reason": "recovery_not_ready",
+          "latencyNs": "558021",
+          "passed": true
+        },
+        "freshControl": {
+          "status": 200,
+          "reason": "proof_accepted",
+          "redisAck": true,
+          "passed": true
+        },
+        "stateMeasurement": {
+          "recoveredStatePresent": true,
+          "pttlMs": 62633,
+          "snapshotPhase": "after_ledger_restoration"
+        },
+        "reason": null
+      },
+      {
+        "trialId": "trial-000072",
+        "mitigation": "recovery_gate",
+        "valid": true,
+        "gateProbeRequired": true,
+        "gateProbe": {
+          "status": 503,
+          "reason": "recovery_not_ready",
+          "latencyNs": "522780",
+          "passed": true
+        },
+        "freshControl": {
+          "status": 200,
+          "reason": "proof_accepted",
+          "redisAck": true,
+          "passed": true
+        },
+        "stateMeasurement": {
+          "recoveredStatePresent": true,
+          "pttlMs": 64535,
+          "snapshotPhase": "after_ledger_restoration"
+        },
+        "reason": null
+      },
+      {
+        "trialId": "trial-000073",
+        "mitigation": "none",
+        "valid": true,
+        "gateProbeRequired": false,
+        "gateProbe": null,
+        "freshControl": {
+          "status": 200,
+          "reason": "proof_accepted",
+          "redisAck": true,
+          "passed": true
+        },
+        "stateMeasurement": {
+          "recoveredStatePresent": false,
+          "pttlMs": -2,
+          "snapshotPhase": "after_redis_restart_no_restoration"
+        },
+        "reason": null
+      },
+      {
+        "trialId": "trial-000074",
+        "mitigation": "recovery_gate",
+        "valid": true,
+        "gateProbeRequired": true,
+        "gateProbe": {
+          "status": 503,
+          "reason": "recovery_not_ready",
+          "latencyNs": "715598",
+          "passed": true
+        },
+        "freshControl": {
+          "status": 200,
+          "reason": "proof_accepted",
+          "redisAck": true,
+          "passed": true
+        },
+        "stateMeasurement": {
+          "recoveredStatePresent": true,
+          "pttlMs": 54581,
+          "snapshotPhase": "after_ledger_restoration"
+        },
+        "reason": null
+      },
+      {
+        "trialId": "trial-000075",
+        "mitigation": "recovery_gate",
+        "valid": true,
+        "gateProbeRequired": true,
+        "gateProbe": {
+          "status": 503,
+          "reason": "recovery_not_ready",
+          "latencyNs": "518820",
+          "passed": true
+        },
+        "freshControl": {
+          "status": 200,
+          "reason": "proof_accepted",
+          "redisAck": true,
+          "passed": true
+        },
+        "stateMeasurement": {
+          "recoveredStatePresent": true,
+          "pttlMs": 64137,
+          "snapshotPhase": "after_ledger_restoration"
+        },
+        "reason": null
+      },
+      {
+        "trialId": "trial-000076",
+        "mitigation": "none",
+        "valid": true,
+        "gateProbeRequired": false,
+        "gateProbe": null,
+        "freshControl": {
+          "status": 200,
+          "reason": "proof_accepted",
+          "redisAck": true,
+          "passed": true
+        },
+        "stateMeasurement": {
+          "recoveredStatePresent": false,
+          "pttlMs": -2,
+          "snapshotPhase": "after_redis_restart_no_restoration"
+        },
+        "reason": null
+      },
+      {
+        "trialId": "trial-000077",
+        "mitigation": "recovery_gate",
+        "valid": true,
+        "gateProbeRequired": true,
+        "gateProbe": {
+          "status": 503,
+          "reason": "recovery_not_ready",
+          "latencyNs": "1676950",
+          "passed": true
+        },
+        "freshControl": {
+          "status": 200,
+          "reason": "proof_accepted",
+          "redisAck": true,
+          "passed": true
+        },
+        "stateMeasurement": {
+          "recoveredStatePresent": true,
+          "pttlMs": 62580,
+          "snapshotPhase": "after_ledger_restoration"
+        },
+        "reason": null
+      },
+      {
+        "trialId": "trial-000078",
+        "mitigation": "recovery_gate",
+        "valid": true,
+        "gateProbeRequired": true,
+        "gateProbe": {
+          "status": 503,
+          "reason": "recovery_not_ready",
+          "latencyNs": "728628",
+          "passed": true
+        },
+        "freshControl": {
+          "status": 200,
+          "reason": "proof_accepted",
+          "redisAck": true,
+          "passed": true
+        },
+        "stateMeasurement": {
+          "recoveredStatePresent": true,
+          "pttlMs": 54594,
+          "snapshotPhase": "after_ledger_restoration"
+        },
+        "reason": null
+      },
+      {
+        "trialId": "trial-000079",
+        "mitigation": "none",
+        "valid": true,
+        "gateProbeRequired": false,
+        "gateProbe": null,
+        "freshControl": {
+          "status": 200,
+          "reason": "proof_accepted",
+          "redisAck": true,
+          "passed": true
+        },
+        "stateMeasurement": {
+          "recoveredStatePresent": false,
+          "pttlMs": -2,
+          "snapshotPhase": "after_redis_restart_no_restoration"
+        },
+        "reason": null
+      },
+      {
+        "trialId": "trial-000080",
+        "mitigation": "none",
+        "valid": true,
+        "gateProbeRequired": false,
+        "gateProbe": null,
+        "freshControl": {
+          "status": 200,
+          "reason": "proof_accepted",
+          "redisAck": true,
+          "passed": true
+        },
+        "stateMeasurement": {
+          "recoveredStatePresent": false,
+          "pttlMs": -2,
+          "snapshotPhase": "after_redis_restart_no_restoration"
+        },
+        "reason": null
+      }
+    ],
+    "resultsHash": "bf7851d05529b945344d2b2a3ff2a5e4b441289ab99714d34e2f9fc1c37b996a",
+    "datasetCsvSha256": "676ac5edeaff5dd38107e6ee74f9119d383a657651569c500b0b0970d234075e",
+    "datasetValidation": {
+      "schemaVersion": 1,
+      "classification": "VALID",
+      "valid": true,
+      "structuralValidityOnly": true,
+      "researchConclusion": "NOT_ASSESSED_BY_STRUCTURAL_VALIDATION",
+      "trialCount": 80,
+      "eventCount": 1602,
+      "outcomeCounts": {
+        "O1": 40,
+        "O2": 40,
+        "O3": 0,
+        "O4": 0,
+        "O5": 0
+      },
+      "infrastructureFailureCount": 0,
+      "errors": []
+    },
+    "cleanupStatuses": {
+      "verified": 80,
+      "other": 0
+    },
+    "eventLedgerSha256": "805324c5081a198bc18f6aaa585d35b4b0513cfeb0ee61801b7e3e25d1f3a4c8",
+    "manifestHash": "569420a533f551e68ee3f6cdb07279e0cc50436ec8ae1921ed43e1ab950066a6",
+    "matrixHash": "83202358191d6639a619cd6d33d47688e3995123e258b101969002c0d7e290a8",
+    "valid": true
+  },
+  "separationCheck": {
+    "runIdsDistinct": true,
+    "datasetHashesAvailable": true,
+    "noPooling": "primary and RQ3 remain separate artifacts"
+  },
+  "auditStatus": "PASS",
+  "integrityAuditEligible": true
+}

@@ -1,0 +1,106 @@
+{
+  "schemaVersion": 1,
+  "experimentId": "dpop-redis-durability-rq3-factorial-d0-d3",
+  "title": "RQ3 ledger recovery gate factorial comparison under D0 and D3",
+  "specStatus": "APPROVED",
+  "approval": {
+    "source": "user",
+    "approvedAt": "2026-12-07T00:00:00Z",
+    "scope": "RQ3 comparison of no gate and ledger recovery gate under D0 and D3 across four ACK-to-fault intervals."
+  },
+  "profile": {
+    "algorithm": "ES256",
+    "proofValidityMs": 60000,
+    "futureSkewSeconds": 0,
+    "replayTtlMs": 65000,
+    "ttlMarginMs": 5000,
+    "nonce": false,
+    "method": "POST",
+    "path": "/resource",
+    "algorithmApproval": "APPROVED",
+    "validityApproval": "APPROVED",
+    "clockSkewApproval": "APPROVED",
+    "ttlApproval": "APPROVED"
+  },
+  "redis": {
+    "version": "7.4.12",
+    "image": "redis@sha256:7b1753b4c5ad8458906c272a8132b8c15f5557b000379eb115fb239706a384b7",
+    "networkMode": "loopback-published-port",
+    "imageApproval": "APPROVED"
+  },
+  "redisTreatments": {
+    "D0": {
+      "status": "APPROVED",
+      "save": [],
+      "appendonly": "no"
+    },
+    "D3": {
+      "status": "APPROVED",
+      "save": [],
+      "appendonly": "yes",
+      "appendfsync": "always",
+      "no-appendfsync-on-rewrite": "no",
+      "auto-aof-rewrite-percentage": 100,
+      "auto-aof-rewrite-min-size": "64mb",
+      "aof-use-rdb-preamble": "yes"
+    }
+  },
+  "lazyfs": {
+    "status": "NOT_APPROVED"
+  },
+  "recoveryGate": {
+    "status": "APPROVED",
+    "timeoutMs": null,
+    "timeoutPolicy": "NO_AUTOMATIC_OPEN; fail closed until successful ledger verification and replay-state restoration; on error abort trial and keep gate closed",
+    "trigger": "close immediately before F1 fault request",
+    "releaseCondition": "Redis ready; ledger integrity valid; acknowledged current replay key identified; replay TTL restored/clamped to original absolute deadline; Redis expiry verified; recovery_gate_opened event appended",
+    "closedGateProbe": "same still-valid proof submitted after Redis readiness but before restoration; expected 503 recovery_not_ready",
+    "freshProofControl": "after replay outcome, submit new proof with fresh jti and current iat; expected 200 proof_accepted and Redis ACK"
+  },
+  "matrix": {
+    "repetitions": 10,
+    "randomizationSeed": "dpop-phase1-confirmatory-rq3-v2-postrestore-20261123",
+    "factors": {
+      "durability": [
+        "D0",
+        "D3"
+      ],
+      "failureModel": [
+        "F1"
+      ],
+      "ackToFaultMs": [
+        100,
+        500,
+        2000,
+        10000
+      ],
+      "replayStateTtlMs": [
+        65000
+      ],
+      "mitigation": [
+        "none",
+        "recovery_gate"
+      ],
+      "gateProbeCount": [
+        5
+      ]
+    }
+  },
+  "purpose": "rq3-mitigation",
+  "confirmatory": {
+    "status": "FROZEN",
+    "plannedTrials": 160,
+    "separateDataset": true,
+    "primaryOutcomes": [
+      "replay outcome O1/O2",
+      "closed-gate probe result",
+      "fresh legitimate control acceptance",
+      "gate duration",
+      "recovery latency"
+    ],
+    "pairedLegitimateControl": "Every trial submits a fresh unique DPoP proof after replay test; expected 200 proof_accepted with Redis ACK.",
+    "exclusionPolicy": "Retain all trial records; classify infra failures O4 and ambiguous outcomes O5; do not silently discard.",
+    "limitations": "F1 Redis process crash/restart only; D0 and D3 compare volatile vs AOF always. Does not establish all failure types.",
+    "timeoutSemantics": "No automatic timeout/open. Gate stays closed on restoration/integrity error; trial is O4 or O5 and retained."
+  }
+}

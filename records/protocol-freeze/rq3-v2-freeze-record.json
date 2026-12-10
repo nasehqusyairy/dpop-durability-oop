@@ -1,0 +1,29 @@
+{
+  "schemaVersion": 2,
+  "protocolRevision": "RQ3-V2-POST-RESTORATION-STATE-MEASUREMENT",
+  "freezeStatus": "RQ3_PROTOCOL_CONFIG_MATRIX_FROZEN",
+  "executionAuthorized": false,
+  "frozenAtUtc": "2026-11-23T11:17:20.328Z",
+  "experimentId": "dpop-redis-durability-rq3-v2",
+  "configHash": "5a83a264aea253a61665c6ec2926978e15803364c48e54fa0e60a467388b3b71",
+  "matrixHash": "83202358191d6639a619cd6d33d47688e3995123e258b101969002c0d7e290a8",
+  "plannedTrials": 80,
+  "approvalPhrase": "APPROVE RQ3 PROTOCOL AND FREEZE 80 TRIALS",
+  "scope": "RQ3 separate mitigation dataset only; no pooling with RQ1/RQ2 or pilot",
+  "hashes": {
+    "configFileSha256": "0e3139c1ab49b7fe86581661d9916ed7363bc312cdcce2bd0a607d8007ac6f67",
+    "matrixFileSha256": "ecd411fec751fd5764344f097bbfccb4d88bec853a8b594a82efd1298a3667a6",
+    "matrixCsvSha256": "c7a6a82786bb570122c8ddf3f94467199f310364bc2202a0f7c02efaf876c7f5"
+  },
+  "validation": {
+    "config": {
+      "valid": true,
+      "errors": [],
+      "warnings": []
+    },
+    "matrix": {
+      "valid": true,
+      "errors": []
+    }
+  }
+}

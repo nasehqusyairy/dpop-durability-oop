@@ -1,0 +1,81 @@
+{
+  "schemaVersion": 1,
+  "experimentId": "dpop-redis-durability-rq3-v2",
+  "title": "RQ3 mitigation cohort \u2014 recovery gate under D0/F1 replay-state loss",
+  "specStatus": "PROPOSED",
+  "approval": {
+    "source": "draft",
+    "approvedAt": null,
+    "scope": "RQ3 separate mitigation cohort; not execution authorization"
+  },
+  "profile": {
+    "algorithm": "ES256",
+    "proofValidityMs": 60000,
+    "futureSkewSeconds": 0,
+    "replayTtlMs": 65000,
+    "ttlMarginMs": 5000,
+    "nonce": false,
+    "method": "POST",
+    "path": "/resource"
+  },
+  "redis": {
+    "version": "7.4.12",
+    "image": "redis@sha256:7b1753b4c5ad8458906c272a8132b8c15f5557b000379eb115fb239706a384b7",
+    "networkMode": "loopback-published-port"
+  },
+  "redisTreatments": {
+    "D0": {
+      "status": "APPROVED",
+      "save": [],
+      "appendonly": "no"
+    }
+  },
+  "lazyfs": {
+    "status": "NOT_APPROVED"
+  },
+  "recoveryGate": {
+    "status": "PROPOSED",
+    "design": "Gate enabled versus disabled after D0/F1 recovery; evaluate identical replay rejection and paired legitimate-request acceptance after gate opens.",
+    "timeoutMs": "UNRESOLVED"
+  },
+  "matrix": {
+    "repetitions": 10,
+    "randomizationSeed": "dpop-phase1-confirmatory-rq3-v2-postrestore-20261123",
+    "factors": {
+      "durability": [
+        "D0"
+      ],
+      "failureModel": [
+        "F1"
+      ],
+      "ackToFaultMs": [
+        100,
+        500,
+        2000,
+        10000
+      ],
+      "replayStateTtlMs": [
+        65000
+      ],
+      "mitigation": [
+        "none",
+        "recovery_gate"
+      ]
+    }
+  },
+  "purpose": "rq3-proposed",
+  "confirmatory": {
+    "status": "PROPOSED",
+    "plannedTrials": 80,
+    "separateDataset": true,
+    "primaryOutcomes": [
+      "replay-acceptance-rate-under-gate",
+      "legitimate-request-rejection-rate",
+      "gate-duration",
+      "recovery-latency"
+    ],
+    "pairedLegitimateControl": "Each trial should include a legitimate fresh proof/control request after recovery/gate release; acceptance and rejection reason recorded. Exact sample/control protocol requires implementation validation.",
+    "exclusionPolicy": "Retain all trial records; classify infra failures O4 and ambiguous outcomes O5; do not silently discard.",
+    "limitations": "Recovery-gate code path, timeout behavior, and request/control measurement must be validated before freeze."
+  }
+}

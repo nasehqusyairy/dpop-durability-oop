@@ -1,0 +1,102 @@
+{
+  "schemaVersion": 1,
+  "experimentId": "dpop-redis-durability",
+  "title": "DPoP Redis durability Pilot Protocol v1 (36 exploratory trials; approval pending)",
+  "specStatus": "PROPOSED",
+  "approval": {
+    "source": "draft",
+    "approvedAt": null,
+    "scope": "Pilot Protocol v1 (36 trials)"
+  },
+  "profile": {
+    "algorithm": "ES256",
+    "algorithmApproval": "APPROVED",
+    "proofValidityMs": 60000,
+    "validityApproval": "APPROVED",
+    "futureSkewSeconds": 0,
+    "clockSkewApproval": "APPROVED",
+    "replayTtlMs": 65000,
+    "ttlMarginMs": 5000,
+    "ttlApproval": "APPROVED",
+    "nonce": false,
+    "method": "POST",
+    "path": "/resource"
+  },
+  "redis": {
+    "version": "7.4.12",
+    "image": "redis@sha256:7b1753b4c5ad8458906c272a8132b8c15f5557b000379eb115fb239706a384b7",
+    "imageApproval": "APPROVED",
+    "networkMode": "loopback-published-port"
+  },
+  "redisTreatments": {
+    "D0": {
+      "status": "APPROVED",
+      "save": [],
+      "appendonly": "no"
+    },
+    "D1": {
+      "status": "PROPOSED"
+    },
+    "D2": {
+      "status": "PROPOSED",
+      "save": [],
+      "appendonly": "yes",
+      "appendfsync": "everysec",
+      "no-appendfsync-on-rewrite": "no",
+      "auto-aof-rewrite-percentage": 100,
+      "auto-aof-rewrite-min-size": "64mb",
+      "aof-use-rdb-preamble": "yes"
+    },
+    "D3": {
+      "status": "PROPOSED",
+      "save": [],
+      "appendonly": "yes",
+      "appendfsync": "always",
+      "no-appendfsync-on-rewrite": "no",
+      "auto-aof-rewrite-percentage": 100,
+      "auto-aof-rewrite-min-size": "64mb",
+      "aof-use-rdb-preamble": "yes"
+    }
+  },
+  "lazyfs": {
+    "status": "NOT_APPROVED"
+  },
+  "recoveryGate": {
+    "status": "PROPOSED"
+  },
+  "matrix": {
+    "repetitions": 3,
+    "randomizationSeed": "dpop-phase1-pilot-v1",
+    "factors": {
+      "durability": [
+        "D0",
+        "D2",
+        "D3"
+      ],
+      "failureModel": [
+        "F1"
+      ],
+      "ackToFaultMs": [
+        100,
+        500,
+        2000,
+        10000
+      ],
+      "replayStateTtlMs": [
+        65000
+      ],
+      "mitigation": [
+        "none"
+      ]
+    }
+  },
+  "purpose": "pilot",
+  "pilot": {
+    "protocolVersion": "Pilot Protocol v1",
+    "status": "PROPOSED",
+    "separateDataset": true,
+    "maxTrials": 36,
+    "timingToleranceMs": 10,
+    "classificationPolicy": "O1-O4 operational; O5 quarantine/manual-review for unexpected, ambiguous, or inconsistent outcomes"
+  }
+}

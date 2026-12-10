@@ -1,0 +1,60 @@
+# Dependencies
+node_modules/
+.venv/
+.venv-analysis/
+venv/
+__pycache__/
+*.py[cod]
+
+# Node.js
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.npm/
+.yarn/
+coverage/
+.nyc_output/
+
+# Python, Jupyter, and analysis
+.ipynb_checkpoints/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+*.egg-info/
+.tox/
+
+# Experiment runtime artifacts
+logs/
+results/
+scratch/
+analysis/outputs/
+
+# Redis and Docker runtime data
+dump.rdb
+appendonly.aof
+appendonlydir/
+redis-*.rdb
+
+# Environment and local configuration
+.env
+.env.*
+!.env.example
+.direnv/
+
+# IDE and editor files
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS-generated files
+.DS_Store
+Thumbs.db
+
+# Temporary and crash files
+*.tmp
+*.temp
+*.log
+*.pid
+core
+core.*

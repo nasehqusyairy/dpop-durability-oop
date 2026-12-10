@@ -1,0 +1,20 @@
+{
+  "name": "dpop-redis-durability-experiment",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "test": "node --test",
+    "preflight": "node ./bin/preflight.mjs",
+    "run-all": "node ./bin/run-all.mjs",
+    "commands": "node ./bin/experiment-commands.mjs",
+    "confirmatory:dry-run": "node scripts/confirmatory-execution-gate.mjs dry-run",
+    "rq3:workflow": "node scripts/rq3-workflow.mjs",
+    "failure-matrix:check": "node scripts/failure-matrix-gate.mjs check",
+    "failure-matrix:authorize": "node scripts/failure-matrix-gate.mjs authorize",
+    "confirmatory:authorize": "node ./scripts/confirmatory-execution-gate.mjs execute"
+  }
+}

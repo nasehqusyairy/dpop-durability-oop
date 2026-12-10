@@ -1,0 +1,47 @@
+classDiagram
+  class DPoPDurabilityExperiment {
+    +main()
+    +ensurePreflight()
+    +confirm()
+  }
+  class RedisProcessCrashTreatment { +execute() }
+  class LazyFSWriteLossTreatment { +execute() }
+  class PrimaryReplicaFailoverTreatment { +execute() }
+  class TemporalReplayExposureTreatment { +execute() }
+  class LedgerRecoveryGateTreatment { +execute() }
+  class RunWorkspace { +create() +finish() }
+  class TreatmentMatrix { +loadTreatmentMatrix() }
+  class RedisProcessCrashProcedure { +execute() }
+  class LazyFSWriteLossProcedure { +execute() }
+  class PrimaryReplicaFailoverProcedure { +prepareFault() +execute() }
+  class TrialProtocol { +runTrial() }
+  class DockerInstrument
+  class RedisInstrument
+  class LazyFSInstrument
+  class DPoPInstrument
+  class ResourceServerInstrument
+  class LedgerInstrument
+  DPoPDurabilityExperiment --> RedisProcessCrashTreatment
+  DPoPDurabilityExperiment --> LazyFSWriteLossTreatment
+  DPoPDurabilityExperiment --> PrimaryReplicaFailoverTreatment
+  DPoPDurabilityExperiment --> TemporalReplayExposureTreatment
+  DPoPDurabilityExperiment --> LedgerRecoveryGateTreatment
+  RedisProcessCrashTreatment --> RunWorkspace
+  LazyFSWriteLossTreatment --> RunWorkspace
+  PrimaryReplicaFailoverTreatment --> RunWorkspace
+  TemporalReplayExposureTreatment --> RunWorkspace
+  LedgerRecoveryGateTreatment --> RunWorkspace
+  RedisProcessCrashTreatment --> TreatmentMatrix
+  LazyFSWriteLossTreatment --> TreatmentMatrix
+  PrimaryReplicaFailoverTreatment --> TreatmentMatrix
+  TemporalReplayExposureTreatment --> TreatmentMatrix
+  LedgerRecoveryGateTreatment --> TreatmentMatrix
+  TrialProtocol --> RedisProcessCrashProcedure
+  TrialProtocol --> LazyFSWriteLossProcedure
+  TrialProtocol --> PrimaryReplicaFailoverProcedure
+  LazyFSWriteLossProcedure --> DockerInstrument
+  LazyFSWriteLossProcedure --> LazyFSInstrument
+  PrimaryReplicaFailoverProcedure --> RedisInstrument
+  TrialProtocol --> DPoPInstrument
+  TrialProtocol --> ResourceServerInstrument
+  TrialProtocol --> LedgerInstrument

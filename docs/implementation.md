@@ -1,0 +1,11 @@
+# Implementation Overview
+
+The trial protocol uses Node.js built-ins and a small RESP Redis client. It issues ES256 DPoP proofs, validates signature, key binding, method, URI, access-token hash, proof age, and future skew, then atomically records replay state with `SET NX PX` before returning HTTP success.
+
+Each trial gets an isolated Docker network, loopback-only ephemeral host port, immutable Redis image digest, read-only generated Redis configuration, and a separate host data directory. Container and network operations require exact labels, names, mounts, and image identity. The protected `mse-redis` container is explicitly excluded.
+
+The JSONL event ledger is append-only, synchronously flushed, and hash chained. Trial result records are retained per trial. Export snapshots under `raw/exports/export-NNNNNN/` are immutable and hash-manifested; files directly under `raw/` are the current export projection. A resume creates new trial IDs, preserves prior records, updates the projection through a new immutable snapshot, and validates the dataset.
+
+`F1` sends SIGKILL to the trial Redis container and restarts that exact container. It tests Redis process crash/restart while the host kernel and filesystem remain alive; it is not physical power-loss evidence. `F2` issues LazyFS `clear-cache`, stops and removes only the owned Redis container, verifies the LazyFS unmount postconditions, mounts a fresh recovery LazyFS instance on the same backing directory, and creates a fresh Redis container. It is a proxy for loss of unsynchronized filesystem cache, not a physical power cut. `F4` starts a primary/replica pair on a per-trial isolated Docker network, records replication offsets, SIGKILLs the primary, promotes the replica with `REPLICAOF NO ONE`, and measures replay-state survival, promotion/recovery time, service downtime, and observed offset gap. It is not Sentinel/Cluster orchestration.
+
+The optional recovery gate is closed before fault and remains closed until readiness and ledger-driven replay-state restoration complete. It is blocked from research use until timeout semantics and RQ3 cohort design are specified. It remains restricted to the separately frozen 80-trial RQ3 F1 mitigation cohort.

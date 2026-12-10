@@ -1,0 +1,53 @@
+{
+  "schemaVersion": 1,
+  "freezeStatus": "FROZEN",
+  "protocolVersion": "Pilot Protocol v1",
+  "approval": {
+    "source": "user",
+    "approvedAt": "2026-11-23",
+    "scope": "Pilot Protocol v1 (36 trials)",
+    "statement": "User explicitly approved Pilot Protocol v1 for execution of 36 trials, including replay TTL 65 seconds and timing tolerance ±10 ms.",
+    "decisions": [
+      "D0, D2, D3 durability treatments",
+      "F1 Redis process SIGKILL and restart only",
+      "ACK-to-fault targets 100, 500, 2000, 10000 ms; 3 repetitions",
+      "proof validity 60 seconds; replay-state TTL 65 seconds",
+      "timing tolerance ±10 ms",
+      "D2 appendfsync everysec; D3 appendfsync always",
+      "failed and incomplete trials retained",
+      "pilot dataset isolated from confirmatory dataset",
+      "F2 and D1 excluded"
+    ]
+  },
+  "configFile": "configs/pilot-v1.approved.json",
+  "configHash": "2a5bda704b55c865091d7475239712c4b4a15573f9b7e88ef89dcc322075468d",
+  "protocolFile": "docs/PILOT_PROTOCOL_V1.md",
+  "protocolSha256": "f2b098681ac287533f208ff7e5f193b4f0f30052aac28ce58d28fbb10a17242b",
+  "matrixHash": "137f6c735dceb82d3ed57ac86381972dfc6ec0795aaa688ab2d4bd62fedc2cb9",
+  "plannedTrials": 36,
+  "factors": {
+    "durability": [
+      "D0",
+      "D2",
+      "D3"
+    ],
+    "failureModel": [
+      "F1"
+    ],
+    "ackToFaultMs": [
+      100,
+      500,
+      2000,
+      10000
+    ],
+    "replayStateTtlMs": [
+      65000
+    ],
+    "mitigation": [
+      "none"
+    ]
+  },
+  "repetitions": 3,
+  "generatedAt": "FROZEN_AT_PACKAGE_BUILD",
+  "executionGate": "TESTS_AND_ENVIRONMENT_PREFLIGHT_REQUIRED"
+}

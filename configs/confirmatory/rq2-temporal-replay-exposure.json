@@ -1,0 +1,117 @@
+{
+  "schemaVersion": 1,
+  "experimentId": "dpop-rq2-temporal-replay-exposure",
+  "title": "RQ2 temporal exact-replay exposure after Redis state loss",
+  "specStatus": "APPROVED",
+  "approval": {
+    "source": "user",
+    "approvedAt": "2026-12-07T00:00:00Z",
+    "scope": "Temporal replay delay cohort with production DPoP verifier and actual D0/F1 Redis state loss."
+  },
+  "profile": {
+    "algorithm": "ES256",
+    "algorithmApproval": "APPROVED",
+    "proofValidityMs": 60000,
+    "validityApproval": "APPROVED",
+    "futureSkewSeconds": 0,
+    "clockSkewApproval": "APPROVED",
+    "replayTtlMs": 65000,
+    "ttlMarginMs": 5000,
+    "ttlApproval": "APPROVED",
+    "nonce": false,
+    "method": "POST",
+    "path": "/resource"
+  },
+  "redis": {
+    "version": "7.4.12",
+    "image": "redis@sha256:7b1753b4c5ad8458906c272a8132b8c15f5557b000379eb115fb239706a384b7",
+    "imageApproval": "APPROVED",
+    "networkMode": "loopback-published-port"
+  },
+  "redisTreatments": {
+    "D0": {
+      "status": "APPROVED",
+      "save": [],
+      "appendonly": "no"
+    },
+    "D1": {
+      "status": "EXCLUDED",
+      "rationale": "RDB save 60 1 is not reliably triggered by fresh state and the ACK-to-fault window; pilot did not validate D1."
+    },
+    "D2": {
+      "status": "APPROVED",
+      "save": [],
+      "appendonly": "yes",
+      "appendfsync": "everysec",
+      "no-appendfsync-on-rewrite": "no",
+      "auto-aof-rewrite-percentage": 100,
+      "auto-aof-rewrite-min-size": "64mb",
+      "aof-use-rdb-preamble": "yes"
+    },
+    "D3": {
+      "status": "APPROVED",
+      "save": [],
+      "appendonly": "yes",
+      "appendfsync": "always",
+      "no-appendfsync-on-rewrite": "no",
+      "auto-aof-rewrite-percentage": 100,
+      "auto-aof-rewrite-min-size": "64mb",
+      "aof-use-rdb-preamble": "yes"
+    }
+  },
+  "lazyfs": {
+    "status": "NOT_APPROVED",
+    "rationale": "F2 integration remains blocked by host Docker/FUSE bind-mount permissions."
+  },
+  "recoveryGate": {
+    "status": "PROPOSED",
+    "rq3Matrix": "separate cohort"
+  },
+  "matrix": {
+    "repetitions": 10,
+    "randomizationSeed": "rq2-temporal-exposure-20261207",
+    "factors": {
+      "durability": [
+        "D0"
+      ],
+      "failureModel": [
+        "F1"
+      ],
+      "ackToFaultMs": [
+        100
+      ],
+      "replayStateTtlMs": [
+        65000
+      ],
+      "mitigation": [
+        "none"
+      ],
+      "proofValidityMs": [
+        15000,
+        30000,
+        60000
+      ],
+      "replayDelayMs": [
+        0,
+        5000,
+        10000,
+        15000,
+        30000,
+        45000,
+        60000
+      ]
+    }
+  },
+  "purpose": "rq2-temporal-replay-exposure",
+  "confirmatory": {
+    "status": "APPROVED",
+    "plannedTrials": 210,
+    "separateDataset": true,
+    "primaryOutcomes": [
+      "exact-replay-acceptance-by-replay-delay",
+      "proof-age-at-replay",
+      "remaining-proof-validity"
+    ],
+    "limitations": "Empirical distribution is conditional on the tested D0/F1 failure and selected deterministic replay delays; not a universal attacker-delay probability distribution."
+  }
+}

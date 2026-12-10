@@ -1,0 +1,49 @@
+{
+  "schemaVersion": 1,
+  "experimentId": "dpop-redis-durability",
+  "title": "DPoP Redis durability pipeline smoke test",
+  "specStatus": "APPROVED",
+  "approval": {
+    "source": "user",
+    "approvedAt": "2026-11-22",
+    "scope": "single disposable D0/F1 smoke trial only"
+  },
+  "profile": {
+    "algorithm": "ES256",
+    "algorithmApproval": "APPROVED",
+    "proofValidityMs": 60000,
+    "validityApproval": "APPROVED",
+    "futureSkewSeconds": 0,
+    "clockSkewApproval": "APPROVED",
+    "replayTtlMs": 65000,
+    "ttlMarginMs": 5000,
+    "ttlApproval": "APPROVED",
+    "nonce": false,
+    "method": "POST",
+    "path": "/resource"
+  },
+  "redis": {
+    "version": "7.4.12",
+    "image": "redis@sha256:7b1753b4c5ad8458906c272a8132b8c15f5557b000379eb115fb239706a384b7",
+    "imageApproval": "APPROVED",
+    "networkMode": "loopback-published-port"
+  },
+  "redisTreatments": {
+    "D0": { "status": "APPROVED", "save": [], "appendonly": "no" },
+    "D1": { "status": "PROPOSED" },
+    "D2": { "status": "PROPOSED" },
+    "D3": { "status": "PROPOSED" }
+  },
+  "lazyfs": { "status": "NOT_APPROVED" },
+  "recoveryGate": { "status": "PROPOSED" },
+  "matrix": {
+    "repetitions": 1,
+    "factors": {
+      "durability": ["D0"],
+      "failureModel": ["F1"],
+      "ackToFaultMs": [100],
+      "replayStateTtlMs": [65000],
+      "mitigation": ["none"]
+    }
+  }
+}

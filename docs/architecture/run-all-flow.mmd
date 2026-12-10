@@ -1,0 +1,9 @@
+flowchart TD
+  A[DPoPDurabilityExperiment.main] --> B[Durability profiles D1 D2 D3]
+  B --> T1[T1 Redis process crash/restart<br/>120 trials]
+  T1 --> T2[T2 LazyFS write-loss<br/>Shared F2/F4 matrix 240<br/>F2 rows 120 + refinement 120]
+  T2 --> T3[T3 Primary/replica failover<br/>Reuse F4 rows 120 + lag cohort 240]
+  T3 --> T4[T4 Temporal replay exposure<br/>210 trials + deterministic protocol controls]
+  T4 --> T5[T5 Ledger recovery gate<br/>RQ3 V2 80 + factorial 160]
+  T5 --> D[Dataset indexes + immutable run datasets]
+  D --> N[Analysis notebooks: RQ1 / RQ2 / RQ3]

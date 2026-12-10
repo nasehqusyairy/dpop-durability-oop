@@ -1,0 +1,9 @@
+#!/usr/bin/env bash
+# Thin launcher only: experiment orchestration lives in JavaScript.
+set -Eeuo pipefail
+ROOT="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)"
+cd "$ROOT"
+STAMP="${RUN_ALL_STAMP:-$(date -u +%Y%m%dT%H%M%S%NZ)}"
+export RUN_ALL_STAMP="$STAMP"
+mkdir -p logs
+node ./bin/run-all.mjs "$@" 2>&1 | tee -a "logs/run-all-$STAMP.log"

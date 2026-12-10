@@ -1,0 +1,18 @@
+{
+  "freezeStatus": "PROTOCOL_CONFIG_MATRIX_FROZEN",
+  "executionAuthorized": false,
+  "experimentId": "dpop-redis-durability",
+  "plannedTrials": 120,
+  "randomizationSeed": "dpop-phase1-confirmatory-rq1-rq2-v1-20261123",
+  "configHash": "032903648cf87638a2507354732d226b56202bbeb534f0a97893d08ea96f7d5a",
+  "matrixHash": "31afd3301f8a10e80203394a484e6f1bd571617dbfb765c8e6a1a33366a7013d",
+  "hashes": {
+    "configFileSha256": "006d4287671b650657963e86a61e8f2e2f550cb504dee1378243f09a432586d8",
+    "matrixFileSha256": "d945b835524ae5e1e333ad05ce639f29ca8a3f857cc780e28c0a1e718ff404dd",
+    "matrixCsvSha256": "fce4b1f23435778835e3a62c74fe5568ba628b6a16429892590b933c7f8cce63",
+    "statisticalPlanSha256": "beee03ca0c51c25e1d149215c57ce705cd8a79fda714337877a6802e78e8ccc9",
+    "protocolCandidateSha256": "b56d50d73e6eec0af7205fa9588e08643737d0effff6981b6188e1eb54918456"
+  },
+  "createdAtUtc": "2026-11-23T09:22:33+00:00",
+  "note": "Protocol/config/matrix freeze only. No experimental trial was executed; separate execution authorization is required."
+}

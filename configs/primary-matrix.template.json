@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "experimentId": "dpop-redis-durability",
+  "title": "Primary RQ1/RQ2 pilot matrix (proposed; execution blocked pending remaining treatment approvals)",
+  "specStatus": "UNRESOLVED",
+  "approval": { "source": "user", "approvedAt": "2026-11-22", "scope": "320-trial primary matrix only" },
+  "profile": {
+    "algorithm": "ES256", "algorithmApproval": "APPROVED",
+    "proofValidityMs": 60000, "validityApproval": "APPROVED",
+    "futureSkewSeconds": 0, "clockSkewApproval": "APPROVED",
+    "replayTtlMs": 65000, "ttlMarginMs": 5000, "ttlApproval": "APPROVED",
+    "nonce": false, "method": "POST", "path": "/resource"
+  },
+  "redis": {
+    "version": "7.4.12",
+    "image": "redis@sha256:7b1753b4c5ad8458906c272a8132b8c15f5557b000379eb115fb239706a384b7",
+    "imageApproval": "APPROVED", "networkMode": "loopback-published-port"
+  },
+  "redisTreatments": {
+    "D0": { "status": "APPROVED", "save": [], "appendonly": "no" },
+    "D1": { "status": "PROPOSED", "save": ["60 1"], "appendonly": "no" },
+    "D2": { "status": "PROPOSED", "save": [], "appendonly": "yes", "appendfsync": "everysec" },
+    "D3": { "status": "PROPOSED", "save": [], "appendonly": "yes", "appendfsync": "always" }
+  },
+  "lazyfs": { "status": "NOT_APPROVED" },
+  "recoveryGate": { "status": "PROPOSED", "rq3Matrix": "SEPARATE_AND_UNRESOLVED" },
+  "matrix": {
+    "repetitions": 10,
+    "factors": {
+      "durability": ["D0", "D1", "D2", "D3"],
+      "failureModel": ["F1", "F2"],
+      "ackToFaultMs": [100, 500, 2000, 10000],
+      "replayStateTtlMs": [65000],
+      "mitigation": ["none"]
+    }
+  }
+}

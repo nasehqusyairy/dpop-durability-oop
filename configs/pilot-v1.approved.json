@@ -1,0 +1,114 @@
+{
+  "schemaVersion": 1,
+  "experimentId": "dpop-redis-durability",
+  "title": "DPoP Redis durability Pilot Protocol v1 (36 approved exploratory trials)",
+  "specStatus": "APPROVED",
+  "approval": {
+    "source": "user",
+    "approvedAt": "2026-11-23",
+    "scope": "Pilot Protocol v1 (36 trials)",
+    "statement": "User explicitly approved Pilot Protocol v1 for execution of 36 trials, including replay TTL 65 seconds and timing tolerance \u00b110 ms.",
+    "decisions": [
+      "D0, D2, D3 durability treatments",
+      "F1 Redis process SIGKILL and restart only",
+      "ACK-to-fault targets 100, 500, 2000, 10000 ms; 3 repetitions",
+      "proof validity 60 seconds; replay-state TTL 65 seconds",
+      "timing tolerance \u00b110 ms",
+      "D2 appendfsync everysec; D3 appendfsync always",
+      "failed and incomplete trials retained",
+      "pilot dataset isolated from confirmatory dataset",
+      "F2 and D1 excluded"
+    ]
+  },
+  "profile": {
+    "algorithm": "ES256",
+    "algorithmApproval": "APPROVED",
+    "proofValidityMs": 60000,
+    "validityApproval": "APPROVED",
+    "futureSkewSeconds": 0,
+    "clockSkewApproval": "APPROVED",
+    "replayTtlMs": 65000,
+    "ttlMarginMs": 5000,
+    "ttlApproval": "APPROVED",
+    "nonce": false,
+    "method": "POST",
+    "path": "/resource"
+  },
+  "redis": {
+    "version": "7.4.12",
+    "image": "redis@sha256:7b1753b4c5ad8458906c272a8132b8c15f5557b000379eb115fb239706a384b7",
+    "imageApproval": "APPROVED",
+    "networkMode": "loopback-published-port"
+  },
+  "redisTreatments": {
+    "D0": {
+      "status": "APPROVED",
+      "save": [],
+      "appendonly": "no"
+    },
+    "D1": {
+      "status": "PROPOSED"
+    },
+    "D2": {
+      "status": "APPROVED",
+      "save": [],
+      "appendonly": "yes",
+      "appendfsync": "everysec",
+      "no-appendfsync-on-rewrite": "no",
+      "auto-aof-rewrite-percentage": 100,
+      "auto-aof-rewrite-min-size": "64mb",
+      "aof-use-rdb-preamble": "yes"
+    },
+    "D3": {
+      "status": "APPROVED",
+      "save": [],
+      "appendonly": "yes",
+      "appendfsync": "always",
+      "no-appendfsync-on-rewrite": "no",
+      "auto-aof-rewrite-percentage": 100,
+      "auto-aof-rewrite-min-size": "64mb",
+      "aof-use-rdb-preamble": "yes"
+    }
+  },
+  "lazyfs": {
+    "status": "NOT_APPROVED"
+  },
+  "recoveryGate": {
+    "status": "PROPOSED"
+  },
+  "matrix": {
+    "repetitions": 3,
+    "randomizationSeed": "dpop-phase1-pilot-v1",
+    "factors": {
+      "durability": [
+        "D0",
+        "D2",
+        "D3"
+      ],
+      "failureModel": [
+        "F1"
+      ],
+      "ackToFaultMs": [
+        100,
+        500,
+        2000,
+        10000
+      ],
+      "replayStateTtlMs": [
+        65000
+      ],
+      "mitigation": [
+        "none"
+      ]
+    }
+  },
+  "purpose": "pilot",
+  "pilot": {
+    "protocolVersion": "Pilot Protocol v1",
+    "status": "APPROVED",
+    "separateDataset": true,
+    "maxTrials": 36,
+    "timingToleranceMs": 10,
+    "classificationPolicy": "O1-O4 operational; O5 quarantine/manual-review for unexpected, ambiguous, or inconsistent outcomes"
+  }
+}

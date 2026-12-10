@@ -1,0 +1,1124 @@
+{
+  "experimentId": "dpop-redis-durability",
+  "title": "Confirmatory Phase 1.3 RQ1/RQ2 — F1 process-crash recovery",
+  "matrixSpec": {
+    "repetitions": 10,
+    "randomizationSeed": "dpop-phase1-confirmatory-rq1-rq2-v1-20261123",
+    "factors": {
+      "durability": [
+        "D0",
+        "D2",
+        "D3"
+      ],
+      "failureModel": [
+        "F1"
+      ],
+      "ackToFaultMs": [
+        100,
+        500,
+        2000,
+        10000
+      ],
+      "replayStateTtlMs": [
+        65000
+      ],
+      "mitigation": [
+        "none"
+      ]
+    }
+  },
+  "plannedTrials": 120,
+  "randomizationSeed": "dpop-phase1-confirmatory-rq1-rq2-v1-20261123",
+  "configHash": "032903648cf87638a2507354732d226b56202bbeb534f0a97893d08ea96f7d5a",
+  "trials": [
+    {
+      "trialId": "trial-000001",
+      "ackToFaultMs": 500,
+      "durability": "D2",
+      "failureModel": "F1",
+      "mitigation": "none",
+      "replayStateTtlMs": 65000,
+      "repetition": 10
+    },
+    {
+      "trialId": "trial-000002",
+      "ackToFaultMs": 10000,
+      "durability": "D0",
+      "failureModel": "F1",
+      "mitigation": "none",
+      "replayStateTtlMs": 65000,
+      "repetition": 5
+    },
+    {
+      "trialId": "trial-000003",
+      "ackToFaultMs": 500,
+      "durability": "D2",
+      "failureModel": "F1",
+      "mitigation": "none",
+      "replayStateTtlMs": 65000,
+      "repetition": 7
+    },
+    {
+      "trialId": "trial-000004",
+      "ackToFaultMs": 500,
+      "durability": "D2",
+      "failureModel": "F1",
+      "mitigation": "none",
+      "replayStateTtlMs": 65000,
+      "repetition": 5
+    },
+    {
+      "trialId": "trial-000005",
+      "ackToFaultMs": 100,
+      "durability": "D0",
+      "failureModel": "F1",
+      "mitigation": "none",
+      "replayStateTtlMs": 65000,
+      "repetition": 9
+    },
+    {
+      "trialId": "trial-000006",
+      "ackToFaultMs": 2000,
+      "durability": "D2",
+      "failureModel": "F1",
+      "mitigation": "none",
+      "replayStateTtlMs": 65000,
+      "repetition": 9
+    },
+    {
+      "trialId": "trial-000007",
+      "ackToFaultMs": 10000,
+      "durability": "D3",
+      "failureModel": "F1",
+      "mitigation": "none",
+      "replayStateTtlMs": 65000,
+      "repetition": 8
+    },
+    {
+      "trialId": "trial-000008",
+      "ackToFaultMs": 2000,
+      "durability": "D3",
+      "failureModel": "F1",
+      "mitigation": "none",
+      "replayStateTtlMs": 65000,
+      "repetition": 3
+    },
+    {
+      "trialId": "trial-000009",
+      "ackToFaultMs": 500,
+      "durability": "D3",
+      "failureModel": "F1",
+      "mitigation": "none",
+      "replayStateTtlMs": 65000,
+      "repetition": 5
+    },
+    {
+      "trialId": "trial-000010",
+      "ackToFaultMs": 10000,
+      "durability": "D0",
+      "failureModel": "F1",
+      "mitigation": "none",
+      "replayStateTtlMs": 65000,
+      "repetition": 7
+    },
+    {
+      "trialId": "trial-000011",
+      "ackToFaultMs": 2000,
+      "durability": "D2",
+      "failureModel": "F1",
+      "mitigation": "none",
+      "replayStateTtlMs": 65000,
+      "repetition": 10
+    },
+    {
+      "trialId": "trial-000012",
+      "ackToFaultMs": 10000,
+      "durability": "D2",
+      "failureModel": "F1",
+      "mitigation": "none",
+      "replayStateTtlMs": 65000,
+      "repetition": 3
+    },
+    {
+      "trialId": "trial-000013",
+      "ackToFaultMs": 2000,
+      "durability": "D3",
+      "failureModel": "F1",
+      "mitigation": "none",
+      "replayStateTtlMs": 65000,
+      "repetition": 10
+    },
+    {
+      "trialId": "trial-000014",
+      "ackToFaultMs": 2000,
+      "durability": "D3",
+      "failureModel": "F1",
+      "mitigation": "none",
+      "replayStateTtlMs": 65000,
+      "repetition": 7
+    },
+    {
+      "trialId": "trial-000015",
+      "ackToFaultMs": 100,
+      "durability": "D2",
+      "failureModel": "F1",
+      "mitigation": "none",
+      "replayStateTtlMs": 65000,
+      "repetition": 5
+    },
+    {
+      "trialId": "trial-000016",
+      "ackToFaultMs": 10000,
+      "durability": "D0",
+      "failureModel": "F1",
+      "mitigation": "none",
+      "replayStateTtlMs": 65000,
+      "repetition": 8
+    },
+    {
+      "trialId": "trial-000017",
+      "ackToFaultMs": 2000,
+      "durability": "D0",
+      "failureModel": "F1",
+      "mitigation": "none",
+      "replayStateTtlMs": 65000,
+      "repetition": 8
+    },
+    {
+      "trialId": "trial-000018",
+      "ackToFaultMs": 500,
+      "durability": "D0",
+      "failureModel": "F1",
+      "mitigation": "none",
+      "replayStateTtlMs": 65000,
+      "repetition": 6
+    },
+    {
+      "trialId": "trial-000019",
+      "ackToFaultMs": 100,
+      "durability": "D0",
+      "failureModel": "F1",
+      "mitigation": "none",
+      "replayStateTtlMs": 65000,
+      "repetition": 6
+    },
+    {
+      "trialId": "trial-000020",
+      "ackToFaultMs": 100,
+      "durability": "D0",
+      "failureModel": "F1",
+      "mitigation": "none",
+      "replayStateTtlMs": 65000,
+      "repetition": 8
+    },
+    {
+      "trialId": "trial-000021",
+      "ackToFaultMs": 10000,
+      "durability": "D2",
+      "failureModel": "F1",
+      "mitigation": "none",
+      "replayStateTtlMs": 65000,
+      "repetition": 2
+    },
+    {
+      "trialId": "trial-000022",
+      "ackToFaultMs": 500,
+      "durability": "D0",
+      "failureModel": "F1",
+      "mitigation": "none",
+      "replayStateTtlMs": 65000,
+      "repetition": 2
+    },
+    {
+      "trialId": "trial-000023",
+      "ackToFaultMs": 2000,
+      "durability": "D2",
+      "failureModel": "F1",
+      "mitigation": "none",
+      "replayStateTtlMs": 65000,
+      "repetition": 5
+    },
+    {
+      "trialId": "trial-000024",
+      "ackToFaultMs": 10000,
+      "durability": "D0",
+      "failureModel": "F1",
+      "mitigation": "none",
+      "replayStateTtlMs": 65000,
+      "repetition": 6
+    },
+    {
+      "trialId": "trial-000025",
+      "ackToFaultMs": 2000,
+      "durability": "D0",
+      "failureModel": "F1",
+      "mitigation": "none",
+      "replayStateTtlMs": 65000,
+      "repetition": 10
+    },
+    {
+      "trialId": "trial-000026",
+      "ackToFaultMs": 2000,
+      "durability": "D3",
+      "failureModel": "F1",
+      "mitigation": "none",
+      "replayStateTtlMs": 65000,
+      "repetition": 9
+    },
+    {
+      "trialId": "trial-000027",
+      "ackToFaultMs": 500,
+      "durability": "D2",
+      "failureModel": "F1",
+      "mitigation": "none",
+      "replayStateTtlMs": 65000,
+      "repetition": 2
+    },
+    {
+      "trialId": "trial-000028",
+      "ackToFaultMs": 10000,
+      "durability": "D3",
+      "failureModel": "F1",
+      "mitigation": "none",
+      "replayStateTtlMs": 65000,
+      "repetition": 2
+    },
+    {
+      "trialId": "trial-000029",
+      "ackToFaultMs": 10000,
+      "durability": "D2",
+      "failureModel": "F1",
+      "mitigation": "none",
+      "replayStateTtlMs": 65000,
+      "repetition": 4
+    },
+    {
+      "trialId": "trial-000030",
+      "ackToFaultMs": 100,
+      "durability": "D2",
+      "failureModel": "F1",
+      "mitigation": "none",
+      "replayStateTtlMs": 65000,
+      "repetition": 9
+    },
+    {
+      "trialId": "trial-000031",
+      "ackToFaultMs": 2000,
+      "durability": "D3",
+      "failureModel": "F1",
+      "mitigation": "none",
+      "replayStateTtlMs": 65000,
+      "repetition": 1
+    },
+    {
+      "trialId": "trial-000032",
+      "ackToFaultMs": 500,
+      "durability": "D2",
+      "failureModel": "F1",
+      "mitigation": "none",
+      "replayStateTtlMs": 65000,
+      "repetition": 4
+    },
+    {
+      "trialId": "trial-000033",
+      "ackToFaultMs": 500,
+      "durability": "D3",
+      "failureModel": "F1",
+      "mitigation": "none",
+      "replayStateTtlMs": 65000,
+      "repetition": 1
+    },
+    {
+      "trialId": "trial-000034",
+      "ackToFaultMs": 100,
+      "durability": "D3",
+      "failureModel": "F1",
+      "mitigation": "none",
+      "replayStateTtlMs": 65000,
+      "repetition": 3
+    },
+    {
+      "trialId": "trial-000035",
+      "ackToFaultMs": 2000,
+      "durability": "D0",
+      "failureModel": "F1",
+      "mitigation": "none",
+      "replayStateTtlMs": 65000,
+      "repetition": 7
+    },
+    {
+      "trialId": "trial-000036",
+      "ackToFaultMs": 10000,
+      "durability": "D3",
+      "failureModel": "F1",
+      "mitigation": "none",
+      "replayStateTtlMs": 65000,
+      "repetition": 1
+    },
+    {
+      "trialId": "trial-000037",
+      "ackToFaultMs": 10000,
+      "durability": "D3",
+      "failureModel": "F1",
+      "mitigation": "none",
+      "replayStateTtlMs": 65000,
+      "repetition": 3
+    },
+    {
+      "trialId": "trial-000038",
+      "ackToFaultMs": 100,
+      "durability": "D3",
+      "failureModel": "F1",
+      "mitigation": "none",
+      "replayStateTtlMs": 65000,
+      "repetition": 5
+    },
+    {
+      "trialId": "trial-000039",
+      "ackToFaultMs": 10000,
+      "durability": "D2",
+      "failureModel": "F1",
+      "mitigation": "none",
+      "replayStateTtlMs": 65000,
+      "repetition": 6
+    },
+    {
+      "trialId": "trial-000040",
+      "ackToFaultMs": 100,
+      "durability": "D3",
+      "failureModel": "F1",
+      "mitigation": "none",
+      "replayStateTtlMs": 65000,
+      "repetition": 8
+    },
+    {
+      "trialId": "trial-000041",
+      "ackToFaultMs": 100,
+      "durability": "D2",
+      "failureModel": "F1",
+      "mitigation": "none",
+      "replayStateTtlMs": 65000,
+      "repetition": 3
+    },
+    {
+      "trialId": "trial-000042",
+      "ackToFaultMs": 10000,
+      "durability": "D0",
+      "failureModel": "F1",
+      "mitigation": "none",
+      "replayStateTtlMs": 65000,
+      "repetition": 4
+    },
+    {
+      "trialId": "trial-000043",
+      "ackToFaultMs": 10000,
+      "durability": "D2",
+      "failureModel": "F1",
+      "mitigation": "none",
+      "replayStateTtlMs": 65000,
+      "repetition": 10
+    },
+    {
+      "trialId": "trial-000044",
+      "ackToFaultMs": 2000,
+      "durability": "D3",
+      "failureModel": "F1",
+      "mitigation": "none",
+      "replayStateTtlMs": 65000,
+      "repetition": 8
+    },
+    {
+      "trialId": "trial-000045",
+      "ackToFaultMs": 500,
+      "durability": "D3",
+      "failureModel": "F1",
+      "mitigation": "none",
+      "replayStateTtlMs": 65000,
+      "repetition": 9
+    },
+    {
+      "trialId": "trial-000046",
+      "ackToFaultMs": 2000,
+      "durability": "D2",
+      "failureModel": "F1",
+      "mitigation": "none",
+      "replayStateTtlMs": 65000,
+      "repetition": 2
+    },
+    {
+      "trialId": "trial-000047",
+      "ackToFaultMs": 10000,
+      "durability": "D3",
+      "failureModel": "F1",
+      "mitigation": "none",
+      "replayStateTtlMs": 65000,
+      "repetition": 4
+    },
+    {
+      "trialId": "trial-000048",
+      "ackToFaultMs": 500,
+      "durability": "D3",
+      "failureModel": "F1",
+      "mitigation": "none",
+      "replayStateTtlMs": 65000,
+      "repetition": 10
+    },
+    {
+      "trialId": "trial-000049",
+      "ackToFaultMs": 2000,
+      "durability": "D2",
+      "failureModel": "F1",
+      "mitigation": "none",
+      "replayStateTtlMs": 65000,
+      "repetition": 4
+    },
+    {
+      "trialId": "trial-000050",
+      "ackToFaultMs": 100,
+      "durability": "D3",
+      "failureModel": "F1",
+      "mitigation": "none",
+      "replayStateTtlMs": 65000,
+      "repetition": 9
+    },
+    {
+      "trialId": "trial-000051",
+      "ackToFaultMs": 100,
+      "durability": "D0",
+      "failureModel": "F1",
+      "mitigation": "none",
+      "replayStateTtlMs": 65000,
+      "repetition": 2
+    },
+    {
+      "trialId": "trial-000052",
+      "ackToFaultMs": 10000,
+      "durability": "D2",
+      "failureModel": "F1",
+      "mitigation": "none",
+      "replayStateTtlMs": 65000,
+      "repetition": 5
+    },
+    {
+      "trialId": "trial-000053",
+      "ackToFaultMs": 2000,
+      "durability": "D2",
+      "failureModel": "F1",
+      "mitigation": "none",
+      "replayStateTtlMs": 65000,
+      "repetition": 1
+    },
+    {
+      "trialId": "trial-000054",
+      "ackToFaultMs": 100,
+      "durability": "D3",
+      "failureModel": "F1",
+      "mitigation": "none",
+      "replayStateTtlMs": 65000,
+      "repetition": 6
+    },
+    {
+      "trialId": "trial-000055",
+      "ackToFaultMs": 100,
+      "durability": "D2",
+      "failureModel": "F1",
+      "mitigation": "none",
+      "replayStateTtlMs": 65000,
+      "repetition": 8
+    },
+    {
+      "trialId": "trial-000056",
+      "ackToFaultMs": 10000,
+      "durability": "D2",
+      "failureModel": "F1",
+      "mitigation": "none",
+      "replayStateTtlMs": 65000,
+      "repetition": 1
+    },
+    {
+      "trialId": "trial-000057",
+      "ackToFaultMs": 10000,
+      "durability": "D3",
+      "failureModel": "F1",
+      "mitigation": "none",
+      "replayStateTtlMs": 65000,
+      "repetition": 7
+    },
+    {
+      "trialId": "trial-000058",
+      "ackToFaultMs": 100,
+      "durability": "D0",
+      "failureModel": "F1",
+      "mitigation": "none",
+      "replayStateTtlMs": 65000,
+      "repetition": 3
+    },
+    {
+      "trialId": "trial-000059",
+      "ackToFaultMs": 2000,
+      "durability": "D2",
+      "failureModel": "F1",
+      "mitigation": "none",
+      "replayStateTtlMs": 65000,
+      "repetition": 3
+    },
+    {
+      "trialId": "trial-000060",
+      "ackToFaultMs": 2000,
+      "durability": "D0",
+      "failureModel": "F1",
+      "mitigation": "none",
+      "replayStateTtlMs": 65000,
+      "repetition": 6
+    },
+    {
+      "trialId": "trial-000061",
+      "ackToFaultMs": 500,
+      "durability": "D3",
+      "failureModel": "F1",
+      "mitigation": "none",
+      "replayStateTtlMs": 65000,
+      "repetition": 8
+    },
+    {
+      "trialId": "trial-000062",
+      "ackToFaultMs": 2000,
+      "durability": "D0",
+      "failureModel": "F1",
+      "mitigation": "none",
+      "replayStateTtlMs": 65000,
+      "repetition": 1
+    },
+    {
+      "trialId": "trial-000063",
+      "ackToFaultMs": 2000,
+      "durability": "D2",
+      "failureModel": "F1",
+      "mitigation": "none",
+      "replayStateTtlMs": 65000,
+      "repetition": 6
+    },
+    {
+      "trialId": "trial-000064",
+      "ackToFaultMs": 10000,
+      "durability": "D3",
+      "failureModel": "F1",
+      "mitigation": "none",
+      "replayStateTtlMs": 65000,
+      "repetition": 10
+    },
+    {
+      "trialId": "trial-000065",
+      "ackToFaultMs": 500,
+      "durability": "D0",
+      "failureModel": "F1",
+      "mitigation": "none",
+      "replayStateTtlMs": 65000,
+      "repetition": 8
+    },
+    {
+      "trialId": "trial-000066",
+      "ackToFaultMs": 500,
+      "durability": "D3",
+      "failureModel": "F1",
+      "mitigation": "none",
+      "replayStateTtlMs": 65000,
+      "repetition": 6
+    },
+    {
+      "trialId": "trial-000067",
+      "ackToFaultMs": 10000,
+      "durability": "D3",
+      "failureModel": "F1",
+      "mitigation": "none",
+      "replayStateTtlMs": 65000,
+      "repetition": 6
+    },
+    {
+      "trialId": "trial-000068",
+      "ackToFaultMs": 100,
+      "durability": "D2",
+      "failureModel": "F1",
+      "mitigation": "none",
+      "replayStateTtlMs": 65000,
+      "repetition": 6
+    },
+    {
+      "trialId": "trial-000069",
+      "ackToFaultMs": 2000,
+      "durability": "D3",
+      "failureModel": "F1",
+      "mitigation": "none",
+      "replayStateTtlMs": 65000,
+      "repetition": 5
+    },
+    {
+      "trialId": "trial-000070",
+      "ackToFaultMs": 500,
+      "durability": "D2",
+      "failureModel": "F1",
+      "mitigation": "none",
+      "replayStateTtlMs": 65000,
+      "repetition": 3
+    },
+    {
+      "trialId": "trial-000071",
+      "ackToFaultMs": 500,
+      "durability": "D0",
+      "failureModel": "F1",
+      "mitigation": "none",
+      "replayStateTtlMs": 65000,
+      "repetition": 1
+    },
+    {
+      "trialId": "trial-000072",
+      "ackToFaultMs": 100,
+      "durability": "D3",
+      "failureModel": "F1",
+      "mitigation": "none",
+      "replayStateTtlMs": 65000,
+      "repetition": 10
+    },
+    {
+      "trialId": "trial-000073",
+      "ackToFaultMs": 100,
+      "durability": "D3",
+      "failureModel": "F1",
+      "mitigation": "none",
+      "replayStateTtlMs": 65000,
+      "repetition": 4
+    },
+    {
+      "trialId": "trial-000074",
+      "ackToFaultMs": 2000,
+      "durability": "D2",
+      "failureModel": "F1",
+      "mitigation": "none",
+      "replayStateTtlMs": 65000,
+      "repetition": 8
+    },
+    {
+      "trialId": "trial-000075",
+      "ackToFaultMs": 10000,
+      "durability": "D0",
+      "failureModel": "F1",
+      "mitigation": "none",
+      "replayStateTtlMs": 65000,
+      "repetition": 10
+    },
+    {
+      "trialId": "trial-000076",
+      "ackToFaultMs": 2000,
+      "durability": "D0",
+      "failureModel": "F1",
+      "mitigation": "none",
+      "replayStateTtlMs": 65000,
+      "repetition": 9
+    },
+    {
+      "trialId": "trial-000077",
+      "ackToFaultMs": 10000,
+      "durability": "D0",
+      "failureModel": "F1",
+      "mitigation": "none",
+      "replayStateTtlMs": 65000,
+      "repetition": 2
+    },
+    {
+      "trialId": "trial-000078",
+      "ackToFaultMs": 10000,
+      "durability": "D2",
+      "failureModel": "F1",
+      "mitigation": "none",
+      "replayStateTtlMs": 65000,
+      "repetition": 9
+    },
+    {
+      "trialId": "trial-000079",
+      "ackToFaultMs": 500,
+      "durability": "D3",
+      "failureModel": "F1",
+      "mitigation": "none",
+      "replayStateTtlMs": 65000,
+      "repetition": 7
+    },
+    {
+      "trialId": "trial-000080",
+      "ackToFaultMs": 100,
+      "durability": "D0",
+      "failureModel": "F1",
+      "mitigation": "none",
+      "replayStateTtlMs": 65000,
+      "repetition": 5
+    },
+    {
+      "trialId": "trial-000081",
+      "ackToFaultMs": 500,
+      "durability": "D0",
+      "failureModel": "F1",
+      "mitigation": "none",
+      "replayStateTtlMs": 65000,
+      "repetition": 5
+    },
+    {
+      "trialId": "trial-000082",
+      "ackToFaultMs": 500,
+      "durability": "D0",
+      "failureModel": "F1",
+      "mitigation": "none",
+      "replayStateTtlMs": 65000,
+      "repetition": 4
+    },
+    {
+      "trialId": "trial-000083",
+      "ackToFaultMs": 10000,
+      "durability": "D2",
+      "failureModel": "F1",
+      "mitigation": "none",
+      "replayStateTtlMs": 65000,
+      "repetition": 8
+    },
+    {
+      "trialId": "trial-000084",
+      "ackToFaultMs": 10000,
+      "durability": "D2",
+      "failureModel": "F1",
+      "mitigation": "none",
+      "replayStateTtlMs": 65000,
+      "repetition": 7
+    },
+    {
+      "trialId": "trial-000085",
+      "ackToFaultMs": 100,
+      "durability": "D2",
+      "failureModel": "F1",
+      "mitigation": "none",
+      "replayStateTtlMs": 65000,
+      "repetition": 7
+    },
+    {
+      "trialId": "trial-000086",
+      "ackToFaultMs": 100,
+      "durability": "D0",
+      "failureModel": "F1",
+      "mitigation": "none",
+      "replayStateTtlMs": 65000,
+      "repetition": 4
+    },
+    {
+      "trialId": "trial-000087",
+      "ackToFaultMs": 100,
+      "durability": "D2",
+      "failureModel": "F1",
+      "mitigation": "none",
+      "replayStateTtlMs": 65000,
+      "repetition": 10
+    },
+    {
+      "trialId": "trial-000088",
+      "ackToFaultMs": 500,
+      "durability": "D2",
+      "failureModel": "F1",
+      "mitigation": "none",
+      "replayStateTtlMs": 65000,
+      "repetition": 9
+    },
+    {
+      "trialId": "trial-000089",
+      "ackToFaultMs": 100,
+      "durability": "D0",
+      "failureModel": "F1",
+      "mitigation": "none",
+      "replayStateTtlMs": 65000,
+      "repetition": 10
+    },
+    {
+      "trialId": "trial-000090",
+      "ackToFaultMs": 100,
+      "durability": "D3",
+      "failureModel": "F1",
+      "mitigation": "none",
+      "replayStateTtlMs": 65000,
+      "repetition": 7
+    },
+    {
+      "trialId": "trial-000091",
+      "ackToFaultMs": 500,
+      "durability": "D0",
+      "failureModel": "F1",
+      "mitigation": "none",
+      "replayStateTtlMs": 65000,
+      "repetition": 7
+    },
+    {
+      "trialId": "trial-000092",
+      "ackToFaultMs": 500,
+      "durability": "D2",
+      "failureModel": "F1",
+      "mitigation": "none",
+      "replayStateTtlMs": 65000,
+      "repetition": 8
+    },
+    {
+      "trialId": "trial-000093",
+      "ackToFaultMs": 100,
+      "durability": "D2",
+      "failureModel": "F1",
+      "mitigation": "none",
+      "replayStateTtlMs": 65000,
+      "repetition": 2
+    },
+    {
+      "trialId": "trial-000094",
+      "ackToFaultMs": 100,
+      "durability": "D0",
+      "failureModel": "F1",
+      "mitigation": "none",
+      "replayStateTtlMs": 65000,
+      "repetition": 1
+    },
+    {
+      "trialId": "trial-000095",
+      "ackToFaultMs": 100,
+      "durability": "D3",
+      "failureModel": "F1",
+      "mitigation": "none",
+      "replayStateTtlMs": 65000,
+      "repetition": 1
+    },
+    {
+      "trialId": "trial-000096",
+      "ackToFaultMs": 10000,
+      "durability": "D3",
+      "failureModel": "F1",
+      "mitigation": "none",
+      "replayStateTtlMs": 65000,
+      "repetition": 9
+    },
+    {
+      "trialId": "trial-000097",
+      "ackToFaultMs": 2000,
+      "durability": "D3",
+      "failureModel": "F1",
+      "mitigation": "none",
+      "replayStateTtlMs": 65000,
+      "repetition": 6
+    },
+    {
+      "trialId": "trial-000098",
+      "ackToFaultMs": 500,
+      "durability": "D0",
+      "failureModel": "F1",
+      "mitigation": "none",
+      "replayStateTtlMs": 65000,
+      "repetition": 9
+    },
+    {
+      "trialId": "trial-000099",
+      "ackToFaultMs": 10000,
+      "durability": "D3",
+      "failureModel": "F1",
+      "mitigation": "none",
+      "replayStateTtlMs": 65000,
+      "repetition": 5
+    },
+    {
+      "trialId": "trial-000100",
+      "ackToFaultMs": 100,
+      "durability": "D2",
+      "failureModel": "F1",
+      "mitigation": "none",
+      "replayStateTtlMs": 65000,
+      "repetition": 4
+    },
+    {
+      "trialId": "trial-000101",
+      "ackToFaultMs": 2000,
+      "durability": "D2",
+      "failureModel": "F1",
+      "mitigation": "none",
+      "replayStateTtlMs": 65000,
+      "repetition": 7
+    },
+    {
+      "trialId": "trial-000102",
+      "ackToFaultMs": 2000,
+      "durability": "D0",
+      "failureModel": "F1",
+      "mitigation": "none",
+      "replayStateTtlMs": 65000,
+      "repetition": 3
+    },
+    {
+      "trialId": "trial-000103",
+      "ackToFaultMs": 2000,
+      "durability": "D0",
+      "failureModel": "F1",
+      "mitigation": "none",
+      "replayStateTtlMs": 65000,
+      "repetition": 4
+    },
+    {
+      "trialId": "trial-000104",
+      "ackToFaultMs": 500,
+      "durability": "D2",
+      "failureModel": "F1",
+      "mitigation": "none",
+      "replayStateTtlMs": 65000,
+      "repetition": 6
+    },
+    {
+      "trialId": "trial-000105",
+      "ackToFaultMs": 10000,
+      "durability": "D0",
+      "failureModel": "F1",
+      "mitigation": "none",
+      "replayStateTtlMs": 65000,
+      "repetition": 9
+    },
+    {
+      "trialId": "trial-000106",
+      "ackToFaultMs": 500,
+      "durability": "D0",
+      "failureModel": "F1",
+      "mitigation": "none",
+      "replayStateTtlMs": 65000,
+      "repetition": 3
+    },
+    {
+      "trialId": "trial-000107",
+      "ackToFaultMs": 100,
+      "durability": "D3",
+      "failureModel": "F1",
+      "mitigation": "none",
+      "replayStateTtlMs": 65000,
+      "repetition": 2
+    },
+    {
+      "trialId": "trial-000108",
+      "ackToFaultMs": 2000,
+      "durability": "D3",
+      "failureModel": "F1",
+      "mitigation": "none",
+      "replayStateTtlMs": 65000,
+      "repetition": 2
+    },
+    {
+      "trialId": "trial-000109",
+      "ackToFaultMs": 500,
+      "durability": "D0",
+      "failureModel": "F1",
+      "mitigation": "none",
+      "replayStateTtlMs": 65000,
+      "repetition": 10
+    },
+    {
+      "trialId": "trial-000110",
+      "ackToFaultMs": 500,
+      "durability": "D2",
+      "failureModel": "F1",
+      "mitigation": "none",
+      "replayStateTtlMs": 65000,
+      "repetition": 1
+    },
+    {
+      "trialId": "trial-000111",
+      "ackToFaultMs": 2000,
+      "durability": "D0",
+      "failureModel": "F1",
+      "mitigation": "none",
+      "replayStateTtlMs": 65000,
+      "repetition": 5
+    },
+    {
+      "trialId": "trial-000112",
+      "ackToFaultMs": 10000,
+      "durability": "D0",
+      "failureModel": "F1",
+      "mitigation": "none",
+      "replayStateTtlMs": 65000,
+      "repetition": 1
+    },
+    {
+      "trialId": "trial-000113",
+      "ackToFaultMs": 500,
+      "durability": "D3",
+      "failureModel": "F1",
+      "mitigation": "none",
+      "replayStateTtlMs": 65000,
+      "repetition": 3
+    },
+    {
+      "trialId": "trial-000114",
+      "ackToFaultMs": 100,
+      "durability": "D2",
+      "failureModel": "F1",
+      "mitigation": "none",
+      "replayStateTtlMs": 65000,
+      "repetition": 1
+    },
+    {
+      "trialId": "trial-000115",
+      "ackToFaultMs": 2000,
+      "durability": "D3",
+      "failureModel": "F1",
+      "mitigation": "none",
+      "replayStateTtlMs": 65000,
+      "repetition": 4
+    },
+    {
+      "trialId": "trial-000116",
+      "ackToFaultMs": 2000,
+      "durability": "D0",
+      "failureModel": "F1",
+      "mitigation": "none",
+      "replayStateTtlMs": 65000,
+      "repetition": 2
+    },
+    {
+      "trialId": "trial-000117",
+      "ackToFaultMs": 500,
+      "durability": "D3",
+      "failureModel": "F1",
+      "mitigation": "none",
+      "replayStateTtlMs": 65000,
+      "repetition": 4
+    },
+    {
+      "trialId": "trial-000118",
+      "ackToFaultMs": 10000,
+      "durability": "D0",
+      "failureModel": "F1",
+      "mitigation": "none",
+      "replayStateTtlMs": 65000,
+      "repetition": 3
+    },
+    {
+      "trialId": "trial-000119",
+      "ackToFaultMs": 100,
+      "durability": "D0",
+      "failureModel": "F1",
+      "mitigation": "none",
+      "replayStateTtlMs": 65000,
+      "repetition": 7
+    },
+    {
+      "trialId": "trial-000120",
+      "ackToFaultMs": 500,
+      "durability": "D3",
+      "failureModel": "F1",
+      "mitigation": "none",
+      "replayStateTtlMs": 65000,
+      "repetition": 2
+    }
+  ],
+  "matrixHash": "31afd3301f8a10e80203394a484e6f1bd571617dbfb765c8e6a1a33366a7013d",
+  "validation": {
+    "matrix": {
+      "valid": true,
+      "errors": []
+    },
+    "configStatus": "VALID",
+    "configErrors": []
+  }
+}

@@ -1,0 +1,115 @@
+{
+  "schemaVersion": 1,
+  "experimentId": "dpop-rq1-f2-window-refinement",
+  "title": "RQ1 F2/D2 interval refinement cohort",
+  "specStatus": "APPROVED",
+  "approval": {
+    "source": "user",
+    "approvedAt": "2026-12-07T00:00:00Z",
+    "scope": "Additional F2 interval refinement to locate empirical transition band; four intermediate intervals, 10 repetitions."
+  },
+  "profile": {
+    "algorithm": "ES256",
+    "algorithmApproval": "APPROVED",
+    "proofValidityMs": 60000,
+    "validityApproval": "APPROVED",
+    "futureSkewSeconds": 0,
+    "clockSkewApproval": "APPROVED",
+    "replayTtlMs": 65000,
+    "ttlMarginMs": 5000,
+    "ttlApproval": "APPROVED",
+    "nonce": false,
+    "method": "POST",
+    "path": "/resource"
+  },
+  "redis": {
+    "version": "7.4.12",
+    "image": "redis@sha256:7b1753b4c5ad8458906c272a8132b8c15f5557b000379eb115fb239706a384b7",
+    "imageApproval": "APPROVED",
+    "networkMode": "loopback-published-port"
+  },
+  "redisTreatments": {
+    "D0": {
+      "status": "APPROVED",
+      "save": [],
+      "appendonly": "no"
+    },
+    "D1": {
+      "status": "EXCLUDED",
+      "rationale": "RDB save 60 1 is not reliably triggered by fresh state and the ACK-to-fault window; pilot did not validate D1."
+    },
+    "D2": {
+      "status": "APPROVED",
+      "save": [],
+      "appendonly": "yes",
+      "appendfsync": "everysec",
+      "no-appendfsync-on-rewrite": "no",
+      "auto-aof-rewrite-percentage": 100,
+      "auto-aof-rewrite-min-size": "64mb",
+      "aof-use-rdb-preamble": "yes"
+    },
+    "D3": {
+      "status": "APPROVED",
+      "save": [],
+      "appendonly": "yes",
+      "appendfsync": "always",
+      "no-appendfsync-on-rewrite": "no",
+      "auto-aof-rewrite-percentage": 100,
+      "auto-aof-rewrite-min-size": "64mb",
+      "aof-use-rdb-preamble": "yes"
+    }
+  },
+  "lazyfs": {
+    "status": "APPROVED",
+    "model": "F2_LAZYFS_UNSYNCED_WRITE_LOSS_PROXY",
+    "commit": "b85ac4ba2a182e083e248a3af6a86b1045f4fbb0",
+    "interpretationBoundary": "Proxy for loss of unflushed filesystem cache; not physical power failure, kernel crash, or storage hardware failure. run-all must pass F2 integration smoke before confirmatory collection.",
+    "implementationAmendment": {
+      "previousCommit": "045a0b3a1126725e693934e29d3ba15e08cc39ec",
+      "currentCommit": "b85ac4ba2a182e083e248a3af6a86b1045f4fbb0",
+      "scope": "Graceful shutdown of the LazyFS fault worker and CMake 4 build compatibility; clear-cache fault semantics and experimental factors are unchanged.",
+      "executionBoundary": "The revised implementation must pass the F2 integration smoke before the 240-trial extension is authorized."
+    }
+  },
+  "recoveryGate": {
+    "status": "PROPOSED",
+    "rq3Matrix": "separate cohort"
+  },
+  "matrix": {
+    "repetitions": 10,
+    "randomizationSeed": "rq1-f2-window-refinement-20261207",
+    "factors": {
+      "durability": [
+        "D0",
+        "D2",
+        "D3"
+      ],
+      "failureModel": [
+        "F2"
+      ],
+      "ackToFaultMs": [
+        750,
+        1000,
+        1250,
+        1500
+      ],
+      "replayStateTtlMs": [
+        65000
+      ],
+      "mitigation": [
+        "none"
+      ]
+    }
+  },
+  "purpose": "rq1-f2-window-refinement",
+  "confirmatory": {
+    "status": "APPROVED",
+    "plannedTrials": 120,
+    "separateDataset": true,
+    "primaryOutcomes": [
+      "acknowledged-replay-state-loss",
+      "actual-ACK-to-fault-window"
+    ],
+    "limitations": "F2 LazyFS unsynced-write-loss proxy only; not physical power loss."
+  }
+}

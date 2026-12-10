@@ -1,0 +1,78 @@
+{
+  "schemaVersion": 1,
+  "experimentId": "dpop-redis-durability",
+  "title": "Isolated LazyFS F2 integration smoke",
+  "specStatus": "APPROVED",
+  "approval": {
+    "source": "user",
+    "approvedAt": "2026-11-22",
+    "scope": "one disposable D2/F2 integration smoke; not research data"
+  },
+  "profile": {
+    "algorithm": "ES256",
+    "algorithmApproval": "APPROVED",
+    "proofValidityMs": 60000,
+    "validityApproval": "APPROVED",
+    "futureSkewSeconds": 0,
+    "clockSkewApproval": "APPROVED",
+    "replayTtlMs": 65000,
+    "ttlMarginMs": 5000,
+    "ttlApproval": "APPROVED",
+    "nonce": false,
+    "method": "POST",
+    "path": "/resource"
+  },
+  "redis": {
+    "version": "7.4.12",
+    "image": "redis@sha256:7b1753b4c5ad8458906c272a8132b8c15f5557b000379eb115fb239706a384b7",
+    "imageApproval": "APPROVED",
+    "networkMode": "loopback-published-port"
+  },
+  "redisTreatments": {
+    "D0": {
+      "status": "APPROVED",
+      "save": [],
+      "appendonly": "no"
+    },
+    "D1": {
+      "status": "PROPOSED"
+    },
+    "D2": {
+      "status": "TESTING",
+      "save": [],
+      "appendonly": "yes",
+      "appendfsync": "everysec"
+    },
+    "D3": {
+      "status": "PROPOSED"
+    }
+  },
+  "lazyfs": {
+    "status": "TESTING",
+    "commit": "b85ac4ba2a182e083e248a3af6a86b1045f4fbb0"
+  },
+  "recoveryGate": {
+    "status": "PROPOSED"
+  },
+  "matrix": {
+    "repetitions": 1,
+    "factors": {
+      "durability": [
+        "D2"
+      ],
+      "failureModel": [
+        "F2"
+      ],
+      "ackToFaultMs": [
+        100
+      ],
+      "replayStateTtlMs": [
+        65000
+      ],
+      "mitigation": [
+        "none"
+      ]
+    }
+  },
+  "purpose": "integration-smoke"
+}
